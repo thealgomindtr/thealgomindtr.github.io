@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#060a07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TAM">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%2316e06a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2338e0e0%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27180%27%20height%3D%27180%27%20rx%3D%2740%27%20fill%3D%27%23060a07%27%2F%3E%3Cg%20transform%3D%27translate%28-6%2C6%29%20scale%280.75%29%27%3E%3Cpath%20d%3D%22M120%2028%20C96%2018%2078%2024%2070%2042%20C52%2040%2042%2056%2050%2070%20C36%2078%2036%20100%2052%20108%20C48%20124%2062%20138%2080%20134%20C88%20150%20112%20152%20120%20138%20C128%20152%20152%20150%20160%20134%20C178%20138%20192%20124%20188%20108%20C204%20100%20204%2078%20190%2070%20C198%2056%20188%2040%20170%2042%20C162%2024%20144%2018%20120%2028%20Z%22%20fill%3D%27rgba%2822%2C224%2C106%2C0.06%29%27%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%276%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%22M120%2032%20C110%2062%20128%2084%20116%20108%20C108%20126%20124%20132%20120%20140%22%20fill%3D%27none%27%20stroke%3D%27url%28%23g%29%27%20stroke-width%3D%274%27%20opacity%3D%270.6%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%2792%27%20r%3D%277%27%20fill%3D%27%2316e06a%27%2F%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2770%27%20r%3D%276%27%20fill%3D%27%2338e0e0%27%2F%3E%3Ccircle%20cx%3D%27144%27%20cy%3D%2766%27%20r%3D%276%27%20fill%3D%27%2338e0e0%27%2F%3E%3Ccircle%20cx%3D%2778%27%20cy%3D%27104%27%20r%3D%276%27%20fill%3D%27%2316e06a%27%2F%3E%3Ccircle%20cx%3D%27162%27%20cy%3D%27106%27%20r%3D%276%27%20fill%3D%27%2316e06a%27%2F%3E%3Ccircle%20cx%3D%27108%27%20cy%3D%27122%27%20r%3D%275%27%20fill%3D%27%2338e0e0%27%2F%3E%3Ccircle%20cx%3D%27132%27%20cy%3D%27120%27%20r%3D%275%27%20fill%3D%27%2338e0e0%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<title>TAM · TheAlgoMind</title>
+<style>
+  :root{
+    --bg:#060a07; --panel:#0e150f; --panel2:#111c13; --line:#1c2c20;
+    --green:#16e06a; --red:#ff4d57; --cyan:#38e0e0; --yellow:#ffd23d;
+    --text:#d6efdd; --dim:#6d8a76; --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family:"SF Mono",ui-monospace,"Consolas","Roboto Mono",monospace;}
+  body{min-height:100vh; min-height:100dvh;
+    padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 16px);
+    display:flex; justify-content:center;}
+  .wrap{width:100%; max-width:460px; display:flex; flex-direction:column; gap:10px;}
+
+  .head{display:flex; align-items:center; justify-content:space-between; padding:2px 4px;}
+  .brand{display:flex; align-items:center; gap:8px; font-weight:700; letter-spacing:.5px;}
+  .brand .logo{width:26px; height:26px; display:grid; place-items:center; filter:drop-shadow(0 0 6px rgba(22,224,106,.35));}
+  .brand b{font-size:16px; letter-spacing:.5px; background:linear-gradient(90deg,var(--green),var(--cyan));
+    -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .brand span{color:var(--dim); font-weight:400; font-size:12px;}
+  .clock{font-variant-numeric:tabular-nums; color:var(--dim); font-size:13px;}
+  /* ===== AÇILIŞ SPLASH — beyin + sinyaller ===== */
+  #splash{position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at 50% 42%,#0b1a12 0%,#060a07 72%); transition:opacity .7s ease;}
+  #splash.hide{opacity:0; pointer-events:none;}
+  .sp-inner{display:flex; flex-direction:column; align-items:center; gap:14px;}
+  .sp-brain{width:min(64vw,250px); height:auto; overflow:visible;}
+  .brain-outline{fill:rgba(22,224,106,.045); stroke:url(#spg); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1500; stroke-dashoffset:1500; animation:spDraw 1.7s ease forwards;}
+  .brain-fissure{fill:none; stroke:url(#spg); stroke-width:1.6; opacity:.55;
+    stroke-dasharray:360; stroke-dashoffset:360; animation:spDraw 1.5s .4s ease forwards;}
+  .sp-link{stroke:url(#spg); stroke-width:1.5; fill:none; opacity:0; stroke-dasharray:5 9;
+    animation:spLinkOn .5s .95s forwards, spFlow 1.1s 1.1s linear infinite;}
+  .sp-node{fill:#16e06a; opacity:0; transform-box:fill-box; transform-origin:center;
+    animation:spPop .45s forwards, spPulse 1.5s 1.2s infinite;}
+  .sp-title{font-size:32px; font-weight:900; letter-spacing:3px; text-shadow:0 0 26px rgba(22,224,106,.3);
+    background:linear-gradient(90deg,var(--green),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; transform:translateY(10px); animation:spRise .8s 1.15s forwards;}
+  .sp-sub{font-size:11px; letter-spacing:6px; color:var(--dim); opacity:0; animation:spFade .7s 1.6s forwards;}
+  @keyframes spDraw{to{stroke-dashoffset:0;}}
+  @keyframes spLinkOn{to{opacity:.6;}}
+  @keyframes spFlow{to{stroke-dashoffset:-28;}}
+  @keyframes spPop{from{opacity:0; transform:scale(0);} to{opacity:1; transform:scale(1);}}
+  @keyframes spPulse{0%,100%{filter:drop-shadow(0 0 1px #16e06a);} 50%{filter:drop-shadow(0 0 6px #38e0e0);}}
+  @keyframes spRise{to{opacity:1; transform:translateY(0);}}
+  @keyframes spFade{to{opacity:1;}}
+  @media (prefers-reduced-motion:reduce){ #splash{display:none;} }
+
+  .conn{display:flex; align-items:center; justify-content:center; gap:8px; padding:8px; border-radius:12px;
+    background:var(--panel); border:1px solid var(--line); font-size:13px; font-weight:700; letter-spacing:.5px;}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--dim);}
+  .dot.on{background:var(--green); box-shadow:0 0 0 0 rgba(22,224,106,.6); animation:pulse 1.8s infinite;}
+  .dot.off{background:var(--red); box-shadow:0 0 10px rgba(255,77,87,.7);}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,224,106,.55)}70%{box-shadow:0 0 0 10px rgba(22,224,106,0)}100%{box-shadow:0 0 0 0 rgba(22,224,106,0)}}
+
+  /* section card */
+  .sec{border-radius:var(--radius); background:var(--panel); border:1px solid var(--line); padding:12px 14px;}
+  .sectitle{font-size:11px; color:var(--cyan); letter-spacing:2px; font-weight:700; text-align:center; margin-bottom:8px;}
+  .txt{font-size:12.5px; line-height:1.55; color:var(--text); white-space:pre-wrap; word-break:break-word;}
+  .txt .dimline{color:var(--dim);}
+
+  /* position */
+  .pos{border-radius:var(--radius); background:var(--panel); border:1px solid var(--line); padding:16px; text-align:center;}
+  .pos .lab{font-size:12px; color:var(--dim); letter-spacing:2px;}
+  .pos .yon{font-size:38px; font-weight:900; letter-spacing:3px; margin:4px 0 2px; line-height:1;}
+  .pos .alt{font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums;}
+  .pos.long{box-shadow:inset 0 0 0 1px rgba(22,224,106,.35);} .pos.long .yon{color:var(--green);}
+  .pos.short{box-shadow:inset 0 0 0 1px rgba(255,77,87,.35);} .pos.short .yon{color:var(--red);}
+  .pos.flat .yon{color:var(--text);}
+
+  .perfK{border-radius:var(--radius); background:var(--panel); border:1px solid var(--line); padding:12px 10px 10px;}
+  .perfK .lab{font-size:12px; color:var(--dim); letter-spacing:2px; text-align:center; margin-bottom:8px;}
+  .pg4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;}
+  .pg4 > div{background:#08100f; border:1px solid var(--line); border-radius:10px; padding:7px 2px; text-align:center;}
+  .pg4 .l{font-size:10px; color:var(--dim); letter-spacing:1px; font-weight:700;}
+  .pg4 .v{font-size:16px; font-weight:900; font-variant-numeric:tabular-nums; margin-top:2px;}
+  .pg4 .y{font-size:12px; font-weight:700; font-variant-numeric:tabular-nums;}
+  .pg4 .g{color:var(--green);} .pg4 .r{color:var(--red);}
+  .yuk{animation:yukA 1.2s ease-out;} .dus{animation:dusA 1.2s ease-out;}
+  @keyframes yukA{0%{transform:scale(1.14); text-shadow:0 0 16px var(--green);} 100%{transform:scale(1); text-shadow:none;}}
+  @keyframes dusA{0%{transform:scale(1.14); text-shadow:0 0 16px var(--red);} 100%{transform:scale(1); text-shadow:none;}}
+  .psub{text-align:center; font-size:11.5px; color:var(--dim); margin-top:8px; line-height:1.5; white-space:pre-line;}
+  .kar{border-radius:var(--radius); background:var(--panel); border:1px solid var(--line); padding:14px 16px; text-align:center;}
+  .kar .lab{font-size:12px; color:var(--dim); letter-spacing:2px;}
+  .kar .big{font-size:32px; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.1;}
+  .kar .pct{font-size:16px; font-weight:700; font-variant-numeric:tabular-nums;}
+  .kar.g .big,.kar.g .pct{color:var(--green);} .kar.r .big,.kar.r .pct{color:var(--red);} .kar.n .big{color:var(--dim);}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .cell{border-radius:14px; background:var(--panel); border:1px solid var(--line); padding:12px; text-align:center;}
+  .cell .lab{font-size:11px; color:var(--dim); letter-spacing:1.5px;}
+  .cell .val{font-size:21px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:3px;}
+  .cell .val.c{color:var(--cyan);}
+
+  /* röntgen */
+  .ront .trend{text-align:center; font-size:17px; font-weight:900; letter-spacing:2px; margin-bottom:8px;}
+  .ront .patrons{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;}
+  .patron{background:#0a120c; border:1px solid var(--line); border-radius:10px; padding:8px; text-align:center;}
+  .patron .l{font-size:10px; color:var(--dim); letter-spacing:1px;}
+  .patron .v{font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:2px;}
+  /* röntgen seviyeleri (yeni pencere) */
+  .lvls{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:9px;}
+  .lvl{background:#0a120c; border:1px solid var(--line); border-radius:9px; padding:7px 4px; text-align:center;}
+  .lvl .l{font-size:9.5px; color:var(--dim); letter-spacing:.5px;}
+  .lvl .v{font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:2px;}
+  .lvl .v.g{color:var(--green);} .lvl .v.r{color:var(--red);}
+  .lvl.p1{grid-column:1 / -1; background:#0c1510; border-color:#1c3326;}
+  .lvl.p1 .l{font-size:11px; letter-spacing:1px;} .lvl.p1 .v{font-size:17px;}
+  .pala{display:flex; align-items:center; justify-content:space-between; background:#140d06;
+    border:1px solid #3a2a12; border-radius:10px; padding:10px 12px; font-size:12px; font-weight:800; color:#e0b878; letter-spacing:.5px;}
+  .pala b{font-size:18px; font-variant-numeric:tabular-nums;}
+  .pala b.g{color:var(--green);} .pala b.r{color:var(--red);}
+  .mod{font-size:13px; font-weight:800; text-align:center; margin:2px 0 8px; min-height:16px;}
+  .bar{height:14px; border-radius:8px; background:#0a120c; border:1px solid var(--line); overflow:hidden;}
+  .bar>i{display:block; height:100%; width:0%; transition:width .6s ease, background .6s ease; border-radius:8px;}
+  .nums{display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums;}
+
+  /* bağlam */
+  .bgl{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .bgl .i{background:#0a120c; border:1px solid var(--line); border-radius:10px; padding:9px 10px; display:flex; justify-content:space-between; align-items:center;}
+  .bgl .i .k{font-size:11px; color:var(--dim); letter-spacing:1px;}
+  .bgl .i .v{font-size:14px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .bgl .i.full{grid-column:1 / -1; justify-content:center; gap:10px;}
+  /* piyasa bağlamı — hareket kalitesi + göstergeler */
+  .kalite{display:flex; align-items:center; justify-content:center; gap:10px; text-align:center;
+    border-radius:12px; padding:10px; margin-bottom:10px; font-weight:800; font-size:13px; letter-spacing:.5px;
+    background:#0a120c; border:1px solid var(--line); color:var(--dim);}
+  .kalite.g{color:var(--green); border-color:#1c3326; background:rgba(22,224,106,.07);}
+  .kalite.y{color:var(--yellow); border-color:#3a3414; background:rgba(255,210,61,.06);}
+  .kalite.r{color:var(--red); border-color:#3a1620; background:rgba(255,77,87,.06);}
+  .kalite .ks{font-variant-numeric:tabular-nums; opacity:.95; font-size:13px; font-weight:900;}
+  .kalite{flex-wrap:wrap;}
+  .kalite #kaliteTxt{flex-basis:100%;}
+  .kalite .kib{width:130px; height:auto;}
+  .kalite .kmet{display:flex; flex-direction:column; align-items:center;}
+  .kalite .kyz{font-size:30px; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.05;}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:10px;}
+  .st{background:#0a120c; border:1px solid var(--line); border-radius:10px; padding:8px 4px; text-align:center;}
+  .st .l{font-size:9.5px; color:var(--dim); letter-spacing:.3px;}
+  .st .v{font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:3px; color:var(--text);}
+  .st .v.g{color:var(--green);} .st .v.r{color:var(--red);} .st .v.y{color:var(--yellow);}
+
+  /* data flow */
+  .veri{display:flex; align-items:center; justify-content:center; gap:10px; padding:11px; border-radius:14px;
+    background:var(--panel); border:1px solid var(--line); font-weight:800; letter-spacing:1px; font-size:14px;}
+  .veri.ok{color:var(--green); box-shadow:inset 0 0 0 1px rgba(22,224,106,.25);}
+  .veri.no{color:var(--red); box-shadow:inset 0 0 0 1px rgba(255,77,87,.3);}
+
+  /* bist30 */
+  .b30 .brow{padding:9px 2px; border-bottom:1px solid #152015;}
+  .b30 .brow:last-child{border-bottom:none;}
+  .b30 .l1{display:flex; align-items:center; gap:8px;}
+  .b30 .sym{font-weight:800; letter-spacing:.5px; font-size:14px; min-width:58px;}
+  .b30 .bdg{font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px;}
+  .b30 .bdg.al{color:var(--green); background:rgba(22,224,106,.14);}
+  .b30 .bdg.sat{color:var(--red); background:rgba(255,77,87,.14);}
+  .b30 .bdg.flat{color:var(--dim); background:#141e15;}
+  .b30 .anl{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:800; font-size:14px;}
+  .b30 .l2{display:flex; justify-content:space-between; margin-top:3px; font-size:11.5px; color:var(--dim);}
+  .b30 .pn{font-variant-numeric:tabular-nums; font-weight:800;}
+  .b30 .pn.g{color:var(--green);} .b30 .pn.r{color:var(--red);}
+  .b30 .l3{display:flex; align-items:center; justify-content:space-between; margin-top:5px;}
+  .b30 .dots{display:flex; gap:5px;}
+  .b30 .d{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  .b30 .d.up{background:var(--green);} .b30 .d.dn{background:var(--red);} .b30 .d.na{background:#22332a;}
+  .b30 .flip{font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .b30 .flip.g{color:var(--green);} .b30 .flip.r{color:var(--red);}
+  .b30 .ipucu{font-size:10px; color:var(--dim); text-align:center; margin-bottom:6px;}
+  .b30 .ozet{font-size:11px; color:var(--dim); text-align:center; margin-top:8px;}
+
+  .foot{display:flex; align-items:center; justify-content:space-between; padding:0 4px; color:var(--dim); font-size:12px;}
+  .gear{background:var(--panel); border:1px solid var(--line); color:var(--dim); border-radius:10px; padding:7px 11px; font-size:13px; cursor:pointer;}
+  .gear:active{background:var(--panel2);}
+
+  .mask{position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; padding:18px; z-index:9;}
+  /* dönüş ibresi */
+  .donus .dlej{display:grid; grid-template-columns:1fr 1fr; gap:5px 10px; margin:4px 4px 0; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--text);}
+  .donus .dlej span{display:flex; align-items:center; gap:6px; justify-content:center;}
+  .donus .dlej i{width:9px; height:9px; border-radius:3px; display:inline-block;}
+  .donus .dnot{text-align:center; font-size:10.5px; color:var(--dim); margin-top:8px;}
+  /* formasyon radarı */
+  .frad .fsub{text-align:center; font-size:10.5px; color:var(--dim); margin:-4px 0 8px;}
+  .frad .fbos{text-align:center; color:var(--dim); font-size:12px; padding:10px 0;}
+  .fr{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:8px 10px; margin-bottom:7px; cursor:pointer;}
+  .fr.up{box-shadow:inset 3px 0 0 var(--green);} .fr.dn{box-shadow:inset 3px 0 0 var(--red);}
+  .fr.yeni{border-color:rgba(255,210,61,.6);}
+  .fr1{display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:6px;}
+  .fr1 b{color:var(--cyan); font-size:14px; letter-spacing:1px;} .fr1 .fn{font-size:12px; font-weight:800; text-align:center;}
+  .fb{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; white-space:nowrap;}
+  .fb.yeni{background:rgba(255,210,61,.16); color:var(--yellow);} .fb.aktif{background:rgba(56,224,224,.12); color:var(--cyan);}
+  .fb.hedef{background:rgba(22,224,106,.16); color:var(--green);} .fb.stop{background:rgba(255,77,87,.16); color:var(--red);}
+  .fb.sure{background:#151f22; color:var(--dim);}
+  .fr2{display:grid; grid-template-columns:repeat(3,1fr); text-align:center; margin-top:6px; font-size:12.5px; font-weight:700;}
+  .fr2 span{display:block; font-size:9px; letter-spacing:1px; color:var(--dim); font-weight:700;}
+  .fr3{text-align:center; font-size:10px; color:var(--dim); margin-top:4px;}
+  .b30d{margin-top:10px;}
+  .b30d summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; font-size:13px; font-weight:900; letter-spacing:.5px; color:#eafff6;
+    padding:11px 12px; border:1px solid rgba(56,224,224,.7); border-radius:12px; background:linear-gradient(90deg,rgba(56,224,224,.20),rgba(22,224,106,.20));
+    box-shadow:0 0 0 1px rgba(56,224,224,.12), 0 4px 14px rgba(56,224,224,.15); -webkit-tap-highlight-color:transparent; user-select:none;}
+  .b30d summary:active{transform:scale(.98); filter:brightness(1.2);}
+  .b30d summary::-webkit-details-marker{display:none;}
+  .b30d summary::after{content:"▼"; font-size:11px; color:var(--cyan); transition:transform .2s;}
+  .b30d[open] summary::after{transform:rotate(180deg);}
+  .b30d[open] summary{margin-bottom:8px; background:var(--panel2); border-color:var(--line); box-shadow:none;}
+  .b30d .ka{display:none;} .b30d[open] .ac{display:none;} .b30d[open] .ka{display:inline;}
+  .perfK{cursor:pointer; -webkit-tap-highlight-color:transparent;} .perfK:active{filter:brightness(1.15);}
+  .ptn{display:block; margin:9px auto 0; text-align:center; font-size:12px; font-weight:900; color:#1a1400; background:var(--yellow); border-radius:10px; padding:8px 10px; letter-spacing:.5px;}
+  .vhi{display:flex; justify-content:center; gap:10px; margin:4px 0 10px;}
+  .vhi label{flex:1; max-width:150px; text-align:center; font-size:10px; letter-spacing:1px; color:var(--dim); font-weight:700;}
+  .vot{display:flex !important; align-items:center; justify-content:center; gap:6px; color:var(--text) !important; font-size:10.5px !important; line-height:1.3;}
+  .vot input{width:22px !important; height:22px; margin:0 !important; accent-color:var(--yellow); display:inline-block !important;}
+  .vhi input:disabled{opacity:.65;}
+  .vhi input{display:block; width:100%; margin-top:4px; padding:9px 6px; border-radius:10px; background:var(--bg); border:1px solid var(--cyan); color:var(--text); font-family:inherit; font-size:17px; font-weight:900; text-align:center;}
+  .ptab{width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums;}
+  .ptab th{font-size:9.5px; letter-spacing:.5px; color:var(--dim); font-weight:700; padding:5px 2px; border-bottom:1px solid var(--line);}
+  .ptab td{text-align:center; padding:7px 2px; border-bottom:1px solid rgba(255,255,255,.05); font-weight:700;}
+  .ptab td:first-child{text-align:left; color:var(--text); font-weight:600;}
+  .ptab .g{color:var(--green);} .ptab .r{color:var(--red);}
+  .pbas2{text-align:center; font-weight:900; font-size:13px; color:var(--yellow); margin:16px 0 6px; letter-spacing:.5px;}
+  .fmask{position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:12px; z-index:20;}
+  .fmask.show{display:flex;}
+  .fbox{width:100%; max-width:460px; max-height:92vh; overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 12px; position:relative;}
+  .fkapa{position:absolute; right:12px; top:8px; font-size:20px; color:var(--dim); cursor:pointer;}
+  .fbas{text-align:center; font-weight:900; font-size:15px; letter-spacing:1px; margin:2px 0 10px;}
+  .ftab{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;}
+  .ftab div{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:6px 2px; text-align:center; font-size:13px; font-weight:800;}
+  .ftab span{display:block; font-size:9px; letter-spacing:1px; color:var(--dim); font-weight:700; margin-bottom:2px;}
+  .fgraf{width:100%; height:auto; display:block; background:#070d09; border:1px solid var(--line); border-radius:12px;}
+  .fsu{text-align:center; font-size:14px; font-weight:700; margin:2px 0 8px;}
+  .fnot{text-align:center; font-size:11px; color:var(--dim); margin-top:8px; line-height:1.55;}
+  .mask.show{display:flex;}
+  .sheet{width:100%; max-width:440px; background:var(--panel2); border:1px solid var(--line); border-radius:18px; padding:18px;}
+  .sheet h3{margin:0 0 6px; color:var(--green); font-size:16px;}
+  .sheet p{margin:6px 0; color:var(--dim); font-size:12.5px; line-height:1.5;}
+  .sheet input{width:100%; margin-top:10px; padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--line); color:var(--text); font-family:inherit; font-size:13px;}
+  .sheet .row{display:flex; gap:10px; margin-top:12px;}
+  .btn{flex:1; padding:12px; border-radius:12px; border:1px solid var(--line); font-family:inherit; font-weight:800; font-size:14px; cursor:pointer;}
+  .btn.p{background:var(--green); color:#04120a; border-color:var(--green);} .btn.s{background:transparent; color:var(--dim);}
+  .err{color:var(--red); font-size:12px; margin-top:8px; min-height:14px;}
+  .muted{opacity:.45; filter:saturate(.4);}
+  .hide{display:none;}
+
+  /* ===== BINANCE DEMO BOT ===== */
+  .bnb .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .bcard{background:#0a120c; border:1px solid var(--line); border-radius:12px; padding:10px 8px; text-align:center;}
+  .bcard.long{box-shadow:inset 0 0 0 1px rgba(22,224,106,.35);} .bcard.short{box-shadow:inset 0 0 0 1px rgba(255,77,87,.35);}
+  .bcard .coin{font-size:13px; font-weight:900; letter-spacing:2px; display:flex; align-items:center; justify-content:center; gap:6px;}
+  .bcard .byon{font-size:22px; font-weight:900; letter-spacing:2px; margin:6px 0 2px; line-height:1;}
+  .bcard.long .byon{color:var(--green);} .bcard.short .byon{color:var(--red);} .bcard.bos .byon{color:var(--dim);}
+  .bcard .bq{font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums;}
+  .bcard .bkz{font-size:17px; font-weight:900; font-variant-numeric:tabular-nums; margin-top:6px;}
+  .bcard .bkz.g{color:var(--green);} .bcard .bkz.r{color:var(--red);} .bcard .bkz.n{color:var(--dim);}
+  .bcard .bfy{font-size:11px; color:var(--text); font-variant-numeric:tabular-nums; margin-top:2px;}
+  .bcard .bkol{font-size:10.5px; color:var(--dim); line-height:1.5; margin-top:6px; border-top:1px solid var(--line); padding-top:6px; font-variant-numeric:tabular-nums;}
+  .bcard .bson{font-size:10px; color:var(--dim); margin-top:6px; min-height:14px; word-break:break-word;}
+  .bnb .bfoot{display:flex; justify-content:center; gap:14px; margin-top:8px; font-size:11.5px; color:var(--dim); font-variant-numeric:tabular-nums;}
+  .bnb .bfoot b{color:var(--text);}
+  /* ===== ALTCOIN S5 (DEMO) ===== */
+  .wv .alt3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;}
+  .ak{background:#0a120c; border:1px solid var(--line); border-radius:11px; padding:8px 4px 7px; text-align:center; min-width:0;}
+  .ak.long{box-shadow:inset 0 0 0 1px rgba(22,224,106,.35);} .ak.short{box-shadow:inset 0 0 0 1px rgba(255,77,87,.35);} .ak.fren{border-color:var(--yellow);}
+  .ak .n{font-size:12px; font-weight:900; letter-spacing:2px;}
+  .ak .v{font-size:14px; font-weight:900; letter-spacing:1px; margin-top:4px; color:var(--dim);}
+  .ak.long .v{color:var(--green);} .ak.short .v{color:var(--red);}
+  .ak .z{font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums; margin-top:3px; color:var(--dim);}
+  .ak .z.g{color:var(--green);} .ak .z.r{color:var(--red);}
+  .ak .gf{font-size:10px; color:var(--dim); font-variant-numeric:tabular-nums; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .wv .bfoot{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:9px; font-size:11.5px; color:var(--dim); font-variant-numeric:tabular-nums;}
+  .wv .bfoot b{color:var(--text);} .wv .bfoot b.g{color:var(--green);} .wv .bfoot b.r{color:var(--red);}
+  .wv .wson{font-size:10.5px; color:var(--dim); text-align:center; margin-top:5px; min-height:13px;}
+
+  /* ===== NABIZ ÇEKİRDEĞİ (pozisyon kartı) ===== */
+  .pos{position:relative; overflow:hidden;}
+  .core{display:block; margin:0 auto 2px; width:118px; height:118px;}
+  .core .r1{transform-origin:60px 60px; animation:rot 14s linear infinite;}
+  .core .r2{transform-origin:60px 60px; animation:rot 9s linear infinite reverse;}
+  .core .r3{transform-origin:60px 60px; animation:rot 22s linear infinite;}
+  .core .nuc{transform-origin:60px 60px; animation:beat 1.6s ease-in-out infinite;}
+  .core .ray{opacity:.0; animation:ray 3.2s ease-in-out infinite;}
+  .muted .core *{animation-play-state:paused;}
+  @keyframes rot{to{transform:rotate(360deg);}}
+  @keyframes beat{0%,100%{transform:scale(1);} 18%{transform:scale(1.18);} 36%{transform:scale(.96);}}
+  @keyframes ray{0%,100%{opacity:0;} 50%{opacity:.55;}}
+  .pos.long .core{--cc:var(--green);} .pos.short .core{--cc:var(--red);} .pos.flat .core{--cc:var(--cyan);}
+  .core circle,.core path{stroke:var(--cc);} .core .nuc{fill:var(--cc);}
+  /* ===== GÜÇ KADRANI ===== */
+  .gauge{display:block; margin:0 auto 2px; width:230px; height:auto;}
+  .gauge .seg{transition:opacity .5s, filter .5s;}
+  .gdom{text-align:center; font-size:20px; font-weight:900; letter-spacing:1px; margin:0 0 4px;}
+  .sbar{display:flex;}
+  .sbar>i{border-radius:0;}
+  #powSat{background:linear-gradient(90deg,#ff4d5a,#ff8a4c);}
+  #powAl{background:linear-gradient(90deg,#9be86a,#16e06a); margin-left:auto;}
+  .gauge .ig{transition:transform .8s cubic-bezier(.3,1.4,.5,1); transform-origin:110px 110px;}
+  /* ===== MİNİ VİOP GRAFİĞİ ===== */
+  .chart svg{display:block; width:100%; height:200px; touch-action:pan-y;}
+  .zoom{display:flex; justify-content:center; gap:6px; margin:-2px 0 8px;}
+  .zoom span{font-size:11.5px; padding:4px 11px; border-radius:8px; border:1px solid var(--line); color:var(--dim); font-weight:700; cursor:pointer; user-select:none;}
+  .zoom span.a{background:var(--cyan); color:#05080a; border-color:var(--cyan);}
+  .soz{display:flex; align-items:center; justify-content:center; text-align:center; min-height:58px; padding:10px 16px; border-radius:14px;
+       border:1px solid #1d3a3f; background:linear-gradient(90deg,rgba(56,224,224,.03),rgba(56,224,224,.09),rgba(56,224,224,.03));}
+  .soz span{font-size:14.5px; font-style:italic; font-weight:600; color:#9ff6f6; line-height:1.45; transition:opacity .6s;}
+  .soz.uyari{border-color:rgba(255,210,61,.45); background:linear-gradient(90deg,rgba(255,210,61,.03),rgba(255,210,61,.1),rgba(255,210,61,.03));}
+  .soz.uyari span{color:#ffe08a;}
+  .chart .leg{display:flex; justify-content:center; gap:12px; font-size:10.5px; color:var(--dim); margin-top:6px;}
+  .chart .leg i{display:inline-block; width:14px; height:2px; vertical-align:middle; margin-right:4px;}
+  /* ===== BIST30 ISI HARİTASI ===== */
+  .heat{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-bottom:10px;}
+  .tile{border-radius:8px; padding:7px 2px; text-align:center; border:1px solid #1c2c20; font-variant-numeric:tabular-nums;}
+  .tile.al{box-shadow:inset 0 0 0 2px var(--green);} .tile.sat{box-shadow:inset 0 0 0 2px var(--red);}
+  .tile .s{font-size:10.5px; font-weight:900; letter-spacing:.5px; color:#eafff1;}
+  .tile .y{font-size:11px; font-weight:800; color:#fff; margin-top:2px;}
+  .tile .k{font-size:12px; font-weight:900; color:#fff; margin-top:3px; min-height:15px;}
+  .heatleg{display:flex; justify-content:center; gap:12px; font-size:10.5px; color:var(--dim); margin-bottom:10px;}
+  /* ===== BINANCE SPARKLINE ===== */
+  .bcard .spark{display:block; width:100%; height:34px; margin-top:6px;}
+
+  /* ===== TAM markası ===== */
+  .hl{-webkit-text-fill-color:#ffffff; color:#fff; text-shadow:0 0 14px rgba(56,224,224,.85);}
+  .brand b .hl{text-shadow:0 0 8px rgba(56,224,224,.8);}
+  .tamrozet{font-size:10px !important; font-weight:900 !important; letter-spacing:3px; color:#060a07 !important;
+    background:linear-gradient(90deg,var(--green),var(--cyan)); border-radius:6px; padding:2px 6px 2px 8px;}
+  .sp-tam{display:flex; gap:18px; justify-content:center; font-size:46px; font-weight:900; letter-spacing:2px; line-height:1; margin-top:2px;}
+  .sp-tam span{background:linear-gradient(180deg,#fff,var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 24px rgba(56,224,224,.35); opacity:0; transform:scale(.4); animation:tamPop .45s forwards;}
+  .sp-tam span:nth-child(1){animation-delay:1.55s;} .sp-tam span:nth-child(2){animation-delay:1.75s;} .sp-tam span:nth-child(3){animation-delay:1.95s;}
+  @keyframes tamPop{60%{opacity:1; transform:scale(1.15);} to{opacity:1; transform:scale(1);}}
+  .sp-sub{animation-delay:2.3s !important; letter-spacing:3px !important; text-align:center; max-width:92vw;}
+  .slogan{text-align:center; font-size:11px; letter-spacing:4px; color:var(--dim); margin-top:2px;}
+  .slogan b{color:var(--cyan);}
+
+  /* ===== AÇILIŞ v2: dönen tel-kafes beyin + alt alta isim ===== */
+  .sp-inner{gap:10px !important;}
+  .sp-beyin{width:min(82vw,330px); height:min(70vw,280px); display:block; opacity:0; animation:spFade 1s .1s forwards;}
+  .sp-ad{display:flex; flex-direction:column; align-items:flex-start; margin-top:-6px;}
+  .sp-sat{display:flex; align-items:baseline; line-height:1.02; opacity:0; transform:translateX(-14px); animation:spSag .6s forwards;}
+  .sp-sat b{width:44px; text-align:center; font-size:46px; font-weight:900; letter-spacing:0;
+    background:linear-gradient(180deg,#ffffff 10%,var(--cyan) 60%,var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 10px rgba(56,224,224,.45));}
+  .sp-sat i{font-style:normal; font-size:20px; font-weight:700; letter-spacing:5px; color:#9fbcaa; margin-left:4px; text-transform:lowercase;}
+  @keyframes spSag{to{opacity:1; transform:translateX(0);}}
+  .sp-cizgi{width:0; height:1px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); animation:spCiz .9s 1.8s forwards;}
+  @keyframes spCiz{to{width:min(70vw,260px);}}
+  .sp-slogan{display:grid; grid-template-columns:auto auto; column-gap:14px; row-gap:4px; justify-content:center;}
+  .sp-slogan div{display:contents;}
+  .sp-slogan b,.sp-slogan span{font-size:12px; letter-spacing:6px; opacity:0; animation:spFade .6s forwards; animation-delay:inherit;}
+  .sp-slogan b{color:var(--cyan); font-weight:900; text-align:right;}
+  .sp-slogan span{color:var(--dim); text-align:left;}
+  /* ===== LOGO / İSİM (başlık) ===== */
+  .brand{gap:6px !important;}
+  .brand .logo{width:40px !important; height:40px !important; filter:none !important;}
+  .brand .logo canvas{width:40px; height:40px; display:block;}
+  .wm{display:flex; align-items:baseline; letter-spacing:0;}
+  .wm b{font-size:21px; font-weight:900; background:linear-gradient(180deg,#fff 15%,var(--cyan) 65%,var(--green));
+    -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 6px rgba(56,224,224,.4));}
+  .wm i{font-style:normal; font-size:11.5px; font-weight:700; color:#8fb09c; letter-spacing:1.5px; margin:0 1px 0 0; text-transform:lowercase;}
+  /* ===== MOTOR KARTI: beyin ===== */
+  .pos .beyinK{display:block; width:190px; height:150px; margin:-6px auto -4px;}
+
+  /* ===== TÜM PİYASA ===== */
+  .dny .grp{font-size:10.5px; color:var(--cyan); letter-spacing:3px; text-align:center; margin:10px 0 6px; font-weight:800;}
+  .dny .grp:first-child{margin-top:0;}
+  .dny .dg{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
+  .dny .dg .dt{width:calc((100% - 12px) / 3);}
+  .dny .dt{border-radius:9px; padding:7px 4px; text-align:center; border:1px solid #1c2c20; font-variant-numeric:tabular-nums;}
+  .dny .dt .a{font-size:10px; font-weight:800; color:#eafff1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .dny .dt .v{font-size:10px; color:rgba(234,255,241,.75); margin-top:2px;}
+  .dny .dt .p{font-size:12px; font-weight:900; color:#fff; margin-top:2px;}
+
+  /* açılış: tek ortak ızgara — büyük T/A/M ile slogandaki TAM aynı dikey eksende */
+  .sp-grid{display:grid; grid-template-columns:auto auto; column-gap:6px; row-gap:0; align-items:baseline; margin-top:-4px;}
+  .sp-grid .bh{justify-self:center; font-size:46px; font-weight:900; line-height:1.02;
+    background:linear-gradient(180deg,#ffffff 10%,var(--cyan) 60%,var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 10px rgba(56,224,224,.45)); opacity:0; animation:spFade .6s forwards;}
+  .sp-grid .kh{justify-self:start; font-style:normal; font-size:20px; font-weight:700; letter-spacing:5px; color:#9fbcaa; opacity:0; animation:spFade .6s forwards;}
+  .sp-grid .sp-cizgi{grid-column:1 / -1; justify-self:center; margin:10px 0 8px;}
+  .sp-grid .sb{justify-self:center; font-size:12px; letter-spacing:4px; color:var(--cyan); font-weight:900; line-height:1.9; opacity:0; animation:spFade .6s forwards;}
+  .sp-grid .sk{justify-self:start; font-size:12px; letter-spacing:6px; color:var(--dim); line-height:1.9; opacity:0; animation:spFade .6s forwards;}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="sp-inner">
+    <canvas id="spBeyin" class="sp-beyin"></canvas>
+    <div class="sp-grid">
+      <b class="bh" style="animation-delay:1.0s">T</b><i class="kh" style="animation-delay:1.0s">he</i>
+      <b class="bh" style="animation-delay:1.25s">A</b><i class="kh" style="animation-delay:1.25s">lgo</i>
+      <b class="bh" style="animation-delay:1.5s">M</b><i class="kh" style="animation-delay:1.5s">ind</i>
+      <div class="sp-cizgi"></div>
+      <b class="sb" style="animation-delay:2.0s">TAM</b><span class="sk" style="animation-delay:2.0s">ANALİZ</span>
+      <b class="sb" style="animation-delay:2.3s">TAM</b><span class="sk" style="animation-delay:2.3s">MANTIK</span>
+      <b class="sb" style="animation-delay:2.6s">TAM</b><span class="sk" style="animation-delay:2.6s">KONTROL</span>
+    </div>
+  </div>
+</div>
+<div class="wrap" id="app">
+  <div class="head">
+    <div class="brand">
+      <span class="logo"><canvas id="logoBeyin"></canvas></span>
+      <span class="wm"><b>T</b><i>he</i><b>A</b><i>lgo</i><b>M</b><i>ind</i></span>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+
+  <div class="conn"><span class="dot" id="connDot"></span><span id="connTxt">BAĞLANIYOR…</span></div>
+
+  <div class="soz" id="sozBox"><span id="sozT">“ Disiplin, sistemin kalbidir. ”</span></div>
+
+
+
+  <!-- 3) OTONOM MOTOR -->
+  <div class="sectitle" style="margin:4px 0 -4px;">⚡ OTONOM MOTOR</div>
+  <div class="pos flat" id="posCard">
+    <canvas id="motorBeyin" class="beyinK"></canvas>
+    <div class="lab">POZİSYON</div>
+    <div class="yon" id="yon">—</div>
+    <div class="alt" id="posAlt">bağlantı bekleniyor</div>
+  </div>
+  <div class="kar n" id="karCard">
+    <div class="lab">KÂR / ZARAR</div>
+    <div class="big" id="karPuan">—</div>
+    <div class="pct" id="karPct">&nbsp;</div>
+  </div>
+  <div class="grid">
+    <div class="cell"><div class="lab">VİOP (X30)</div><div class="val c" id="viop">—</div></div>
+    <div class="cell"><div class="lab">XU100</div><div class="val" id="xu100">—</div></div>
+  </div>
+
+  <!-- 3b) PERFORMANS (XU100) -->
+  <div class="perfK" id="perfK">
+    <div class="lab">📊 PERFORMANS · XU100 PUANI</div>
+    <div class="pg4">
+      <div><div class="l">HAFTA</div><div class="v" id="wph">—</div><div class="y" id="wphy"></div></div>
+      <div><div class="l">AY</div><div class="v" id="wpa">—</div><div class="y" id="wpay"></div></div>
+      <div><div class="l">3 AY</div><div class="v" id="wp3">—</div><div class="y" id="wp3y"></div></div>
+      <div><div class="l">TOPLAM</div><div class="v" id="wpt">—</div><div class="y" id="wpty"></div></div>
+    </div>
+    <div class="psub" id="wpsub">—</div>
+    <div class="ptn">💰 DOKUN · VİOP KÂR HESAPLAYICI</div>
+  </div>
+
+  <!-- 3a) 1 SAATTE DÖNÜŞ İHTİMALİ -->
+  <div class="sec donus">
+    <div class="sectitle">🔄 1 SAATTE DÖNÜŞ İHTİMALİ</div>
+    <svg class="gauge" viewBox="0 0 220 124" id="dsv" aria-hidden="true"></svg>
+    <div class="gdom" id="dT">—</div>
+    <div class="mod" id="dK">—</div>
+    <div class="dlej"><span><i style="background:#16e06a"></i>%0–5 düşük</span><span><i style="background:#ffd23d"></i>%5–10 normal</span>
+      <span><i style="background:#ff9a3c"></i>%10–15 artıyor</span><span><i style="background:#ff4d57"></i>%15+ yüksek</span></div>
+    <div class="dnot">Geçmiş 1 yılda ölçülmüş gerçek oran · normali ~%5,5 · %15 ve üstü uyarı</div>
+  </div>
+
+  <!-- 3b) MİNİ VİOP GRAFİĞİ -->
+  <div class="sec chart">
+    <div class="sectitle" id="grfBas">📈 VİOP X30 · CANLI</div>
+    <div class="zoom" id="zoom"><span data-n="30">30dk</span><span data-n="60">1s</span><span data-n="180" class="a">3s</span><span data-n="480">8s</span></div>
+    <svg id="miniChart" viewBox="0 0 400 200"></svg>
+    <div class="leg"><span><i style="background:var(--green)"></i>LONG</span><span><i style="background:var(--red)"></i>SHORT</span><span><i style="background:#6f8a83"></i>NAKİT</span><span>· iki parmakla yakınlaştır</span></div>
+  </div>
+
+  <!-- 4) PİYASA RÖNTGENİ -->
+  <div class="sec ront">
+    <div class="sectitle">📈 PİYASA RÖNTGENİ</div>
+    <div class="trend" id="trend">—</div>
+    <svg class="gauge" viewBox="0 0 220 124" id="gsv" aria-hidden="true"></svg>
+    <div class="gdom" id="gDom">—</div>
+    <div class="mod" id="powMod">—</div>
+    <div class="bar sbar"><i id="powSat"></i><i id="powAl"></i></div>
+    <div class="nums"><span id="powS" style="color:var(--red);font-weight:800">Satış —</span><span id="powYon">—</span><span id="powA" style="color:var(--green);font-weight:800">Alış —</span></div>
+  </div>
+
+  <!-- 4b) RÖNTGEN SEVİYELERİ -->
+  <div class="sec">
+    <div class="sectitle">📊 RÖNTGEN SEVİYELERİ</div>
+    <div class="lvls" id="lvlGrid"></div>
+    <div class="pala"><span>🗡️ PALA MALİYETİ</span><b id="palaVal">—</b></div>
+  </div>
+
+  <!-- 6) CANLI YORUM -->
+  <div class="sec">
+    <div class="sectitle">📝 CANLI YORUM</div>
+    <div class="txt" id="yorum">—</div>
+  </div>
+
+  <!-- 7b) FORMASYON RADARI -->
+  <div class="sec frad">
+    <div class="sectitle">🔺 FORMASYON RADARI · SAATLİK</div>
+    <div class="fsub" id="fSub">—</div>
+    <div id="fList"><div class="fbos">İlk tarama bekleniyor…</div></div>
+  </div>
+
+  <!-- 5) PİYASA BAĞLAMI -->
+  <div class="sec">
+    <div class="sectitle">📡 PİYASA BAĞLAMI</div>
+    <div class="kalite" id="kaliteBox"><span id="kaliteTxt">HAREKET KALİTESİ —</span><svg class="kib" viewBox="0 0 160 98" id="kaliteIbre"></svg><div class="kmet"><b class="kyz" id="kaliteYz">—</b><span class="ks" id="kaliteSkor"></span></div></div>
+    <div class="stats">
+      <div class="st"><div class="l">📈 Yükselen</div><div class="v g" id="bArt">—</div></div>
+      <div class="st"><div class="l">📉 Düşen</div><div class="v r" id="bDus">—</div></div>
+      <div class="st"><div class="l">🌡 VWAP</div><div class="v" id="bVwap">—</div></div>
+      <div class="st"><div class="l">🔓 OI</div><div class="v" id="bOi">—</div></div>
+      <div class="st"><div class="l">⚡ Akış</div><div class="v" id="bAkis">—</div></div>
+      <div class="st"><div class="l">📐 F/K</div><div class="v" id="bFk">—</div></div>
+    </div>
+    <div class="bgl">
+      <div class="i"><span class="k">USDTRY</span><span class="v" id="usdtry">—</span></div>
+      <div class="i"><span class="k">XU100$</span><span class="v" id="xu100usd">—</span></div>
+      <div class="i"><span class="k">XBANK</span><span class="v" id="xbank">—</span></div>
+      <div class="i"><span class="k">XUSIN</span><span class="v" id="xusin">—</span></div>
+      <div class="i"><span class="k">XHOLD</span><span class="v" id="xhold">—</span></div>
+      <div class="i"><span class="k">XKMYA</span><span class="v" id="xkmya">—</span></div>
+      <div class="i"><span class="k">XUTEK</span><span class="v" id="xutek">—</span></div>
+      <div class="i"><span class="k">XUHIZ</span><span class="v" id="xuhiz">—</span></div>
+      <div class="i"><span class="k">ALTIN</span><span class="v" id="altin">—</span></div>
+      <div class="i"><span class="k">PETROL</span><span class="v" id="petrol">—</span></div>
+      <div class="i full"><span class="k">EUR</span><span class="v" id="eur">—</span></div>
+    </div>
+  </div>
+
+
+  <!-- 6a) TÜM PİYASA -->
+  <div class="sec dny">
+    <div class="sectitle">🌍 TÜM PİYASA</div>
+    <div id="dunya"><div class="ozet">—</div></div>
+  </div>
+
+  <!-- 6b) BINANCE DEMO BOT -->
+  <div class="sec bnb">
+    <div class="sectitle">₿ KRİPTO · BINANCE</div>
+    <div class="grid2">
+      <div class="bcard bos" id="bnbBTC"><div class="coin"><span class="dot" id="bnbBTCdot"></span>BTC</div><div class="byon">—</div></div>
+      <div class="bcard bos" id="bnbETH"><div class="coin"><span class="dot" id="bnbETHdot"></span>ETH</div><div class="byon">—</div></div>
+    </div>
+    <div class="bfoot"><span>Kasa: <b id="bnbKasa">—</b></span><span>Mod: <b id="bnbMod">—</b></span></div>
+  </div>
+
+  <!-- veri akışı -->
+  <div class="veri" id="veriChip"><span class="dot" id="veriDot"></span><span id="veriTxt">VERİ: —</span></div>
+
+  <!-- 7) BIST30 -->
+  <div class="sec b30">
+    <div class="sectitle">🎯 BIST30 RADAR</div>
+    <div class="heat" id="heat"></div>
+    <div class="heatleg" id="heatleg"></div>
+    <details class="b30d"><summary><span class="ac">📋 DETAYLI LİSTEYİ AÇ</span><span class="ka">📋 LİSTEYİ KAPAT</span></summary><div class="fr3" style="margin:-2px 0 6px">giriş · K/Z · dönüşe yakınlık</div><div id="b30list"></div></details>
+    <div class="ozet" id="b30ozet"></div>
+  </div>
+
+
+  <!-- 1) ZAMAN VE DÖNGÜ -->
+  <div class="sec" id="secZaman">
+    <div class="sectitle">⏱ ZAMAN VE DÖNGÜ RADARI</div>
+    <div class="txt" id="zaman">—</div>
+    <div class="txt" id="dongu" style="color:var(--yellow); margin-top:6px;"></div>
+  </div>
+
+  <!-- 2) MAKRO -->
+  <div class="sec" id="secMakro">
+    <div class="sectitle">🌍 MAKRO-EKONOMİK ETKİ RADARI</div>
+    <div class="txt" id="makro">—</div>
+  </div>
+
+  <!-- 8) ALTCOIN S5 · DEMO -->
+  <div class="sec wv">
+    <div class="sectitle">🧠 ALTCOIN S5 · DEMO</div>
+    <div class="alt3" id="wvGrid"><div class="ak" style="grid-column:1/-1"><div class="v">veri bekleniyor</div></div></div>
+    <div class="bfoot"><span><span class="dot" id="wvDot"></span> Açık: <b id="wvAcik">—</b></span><span>Toplam K/Z: <b id="wvKz">—</b></span><span>Kasa: <b id="wvKasa">—</b></span></div>
+    <div class="wson" id="wvSon"></div>
+  </div>
+
+  <div class="foot" style="justify-content:center;">
+    <span id="lastSeen">güncelleme bekleniyor</span>
+  </div>
+  <div class="slogan"><b>TAM</b> ANALİZ · <b>TAM</b> MANTIK · <b>TAM</b> KONTROL</div>
+</div>
+
+<div class="fmask" id="fMask"><div class="fbox"><span class="fkapa" id="fKapa">✕</span><div id="fIc"></div></div></div>
+<div class="mask" id="mask">
+  <div class="sheet">
+    <h3>Firebase bağlantısı</h3>
+    <p>Firebase Realtime Database adresi (botun yazdığıyla aynı):</p>
+    <p style="color:var(--cyan); word-break:break-all;">https://....firebaseio.com/TheAlgoMind.json</p>
+    <input id="urlInput" placeholder="https://....firebaseio.com/TheAlgoMind.json" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="err" id="err"></div>
+    <div class="row">
+      <button class="btn s" id="cancel">Vazgeç</button>
+      <button class="btn p" id="save">Kaydet &amp; Bağlan</button>
+    </div>
+    <p style="margin-top:14px;">İpucu: Chrome menüsünden <b>“Ana ekrana ekle”</b> dersen panel telefonunda uygulama gibi durur.</p>
+  </div>
+</div>
+
+<script>
+/* TAM · dönen tel-kafes beyin (canvas). new Beyin(canvas,{renk,hiz,yogunluk,nokta}) */
+/* TAM · dönen tel-kafes beyin (canvas). new Beyin(canvas,{renk,hiz,yogunluk,nokta}) */
+function Beyin(cv, o){
+  o = o || {};
+  var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var renk = o.renk || [22,224,106], renk2 = o.renk2 || [56,224,224];
+  var hiz = o.hiz || 0.35, yog = o.yogunluk || 1, nN = o.nokta || 26, cizgiK = o.kalinlik || 0.7;
+  var W, H, R, aci = o.baslangic || 0.6, son = 0, calis = true, self = this;
+
+  // --- beyin yüzeyi: iki yarımküre + kıvrımlar + beyincik ---
+  function yuzey(u, v, yari){            // u: 0..2π (boylam), v: 0..π (enlem)
+    var sx = Math.sin(v) * Math.cos(u), sy = Math.cos(v), sz = Math.sin(v) * Math.sin(u);
+    var z = sz * 1.0;
+    var gen = 0.70 * (1 - 0.16 * Math.max(0, z));            // ön (alın) daha dar
+    var x = yari * (0.06 + Math.abs(sx) * gen);              // iki yarımküre, ortada yarık
+    var y = sy * 0.70; if (y < 0) y *= 0.72;                  // alt taraf basık
+    // şakak lobu (alt-yan-ön çıkıntı)
+    var sak = Math.exp(-Math.pow((sy + 0.45) / 0.22, 2)) * Math.exp(-Math.pow((sz - 0.2) / 0.45, 2));
+    x += yari * sak * 0.08; y -= sak * 0.05;
+    // kıvrımlar (gyri)
+    var k = 1 + 0.05 * Math.sin(11 * v + 4 * u) * Math.sin(7 * u + 2 * v) + 0.025 * Math.sin(17 * v - 6 * u);
+    return [x * k, y * k, z * k];
+  }
+  // çizgi ağı
+  var hatlar = [];
+  function agKur(){
+    hatlar = [];
+    var NU = Math.round(22 * yog), NV = Math.round(13 * yog), ADIM = 40;
+    [-1, 1].forEach(function(yr){
+      // boylam çizgileri: her yarımkürede x>0 / x<0 tarafı
+      for (var i = 0; i < NU; i++){
+        var u = (i / NU) * Math.PI * 2, h = [];
+        for (var j = 0; j <= ADIM; j++){
+          var v = 0.06 + (j / ADIM) * (Math.PI - 0.12), p = yuzey(u + 0.11 * Math.sin(9 * v + 2 * u), v, yr);
+          if (p[0] * yr < 0.02) { if (h.length > 1) hatlar.push(h); h = []; continue; }
+          h.push(p);
+        }
+        if (h.length > 1) hatlar.push(h);
+      }
+      // enlem çizgileri
+      for (var j2 = 1; j2 < NV; j2++){
+        var v2 = (j2 / NV) * Math.PI, h2 = [];
+        for (var i2 = 0; i2 <= ADIM * 2; i2++){
+          var u2 = (i2 / (ADIM * 2)) * Math.PI * 2, p2 = yuzey(u2, v2 + 0.07 * Math.sin(10 * u2 + 3 * v2), yr);
+          if (p2[0] * yr < 0.02) { if (h2.length > 1) hatlar.push(h2); h2 = []; continue; }
+          h2.push(p2);
+        }
+        if (h2.length > 1) hatlar.push(h2);
+      }
+    });
+    // beyincik (arka-alt küçük top, yatay çizgiler)
+    for (var b = 1; b < 8; b++){
+      var vb = (b / 8) * Math.PI, hb = [];
+      for (var ib = 0; ib <= 48; ib++){
+        var ub = (ib / 48) * Math.PI * 2;
+        hb.push([Math.sin(vb) * Math.cos(ub) * 0.40, -0.42 + Math.cos(vb) * 0.16, -0.70 + Math.sin(vb) * Math.sin(ub) * 0.24]);
+      }
+      hb.soluk = true; hatlar.push(hb);
+    }
+    // beyin sapı
+    for (var s = 0; s < 6; s++){
+      var as = s / 6 * Math.PI * 2, hs = [];
+      for (var t = 0; t <= 10; t++) hs.push([Math.cos(as) * 0.09, -0.40 - t * 0.035, -0.38 + Math.sin(as) * 0.09 - t * 0.012]);
+      hs.soluk = true; hatlar.push(hs);
+    }
+  }
+  // sinyal noktaları (nöronlar) + aralarında akan sinyaller
+  var noktalar = [], akislar = [];
+  function noktaKur(){
+    noktalar = [];
+    for (var i = 0; i < nN; i++){
+      var yr = Math.random() < 0.5 ? -1 : 1, u, v, p;
+      do { u = Math.random() * Math.PI * 2; v = 0.3 + Math.random() * 2.3; p = yuzey(u, v, yr); } while (p[0] * yr < 0.08);
+      noktalar.push({p: p, faz: Math.random() * 6.28, h: 0.6 + Math.random() * 1.6});
+    }
+  }
+  function boyut(){
+    var r = cv.getBoundingClientRect(); W = Math.max(10, r.width); H = Math.max(10, r.height);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); R = Math.min(W, H) * (o.olcek || 0.36);
+  }
+  function proj(p, ca, sa){
+    // y ekseni etrafında dönüş + hafif öne eğim
+    var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1];
+    var e = o.egim != null ? o.egim : 0.55, y2 = y * Math.cos(e) - z * Math.sin(e), z2 = y * Math.sin(e) + z * Math.cos(e);
+    var per = 2.8 / (2.8 - z2);
+    return [W / 2 + x * R * per, H / 2 - y2 * R * per + R * 0.06, z2];
+  }
+  var _parl = null, _parlRenk = null;
+  function parlama(){
+    var key = renk.join(",");
+    if (_parl && _parlRenk === key) return _parl;
+    _parl = document.createElement("canvas"); _parl.width = _parl.height = 64; _parlRenk = key;
+    var c2 = _parl.getContext("2d"), g2 = c2.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g2.addColorStop(0, "rgba(" + key + ",1)"); g2.addColorStop(1, "rgba(" + key + ",0)");
+    c2.fillStyle = g2; c2.fillRect(0, 0, 64, 64); return _parl;
+  }
+  var gorunur = true;
+  try { new IntersectionObserver(function(e){ gorunur = e[0].isIntersecting; }).observe(cv); } catch(e){}
+  function rgba(c, a){ return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")"; }
+  var FPS = o.fps || 30;
+  function ciz(t){
+    if (!calis) return;
+    if (!o.statik && (!gorunur || (son && t - son < 1000 / FPS - 2))){ requestAnimationFrame(ciz); return; }
+    var dt = son ? Math.min(0.08, (t - son) / 1000) : 0.016; son = t;
+    aci += dt * hiz;
+    var ca = Math.cos(aci), sa = Math.sin(aci), zaman = t / 1000;
+    ctx.clearRect(0, 0, W, H);
+    // hafif hale
+    var g = ctx.createRadialGradient(W / 2, H / 2, R * 0.1, W / 2, H / 2, R * 1.5);
+    g.addColorStop(0, rgba(renk, 0.10)); g.addColorStop(1, rgba(renk, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.lineWidth = cizgiK; ctx.lineCap = "round";
+    // segmentleri derinliğe göre 8 kovaya topla, her kova TEK stroke (çok daha hızlı)
+    var KOVA = 8, kovalar = [];
+    for (var kk = 0; kk < KOVA * 2; kk++) kovalar.push(new Path2D());
+    for (var i = 0; i < hatlar.length; i++){
+      var h = hatlar[i], onceki = null;
+      for (var j = 0; j < h.length; j++){
+        var q = proj(h[j], ca, sa);
+        if (onceki){
+          var z = (q[2] + onceki[2]) / 2;
+          var kv = Math.max(0, Math.min(KOVA - 1, Math.floor((z + 1.1) / 2.2 * KOVA)));
+          var pth = kovalar[kv + (h.soluk ? KOVA : 0)];
+          pth.moveTo(onceki[0], onceki[1]); pth.lineTo(q[0], q[1]);
+        }
+        onceki = q;
+      }
+    }
+    for (var kv2 = 0; kv2 < KOVA * 2; kv2++){
+      var lvl = kv2 % KOVA, zc = (lvl + 0.5) / KOVA * 2.2 - 1.1;
+      var al2 = (0.10 + 0.55 * Math.max(0, (zc + 1.1) / 2.2)) * (kv2 >= KOVA ? 0.45 : 1);
+      ctx.strokeStyle = rgba(zc > 0 ? renk2 : renk, al2); ctx.stroke(kovalar[kv2]);
+    }
+    // akan sinyaller (iki nöron arası ışık)
+    if (Math.random() < 0.06 && akislar.length < 6){
+      var a1 = noktalar[(Math.random() * noktalar.length) | 0], a2 = noktalar[(Math.random() * noktalar.length) | 0];
+      if (a1 !== a2) akislar.push({a: a1, b: a2, t: 0});
+    }
+    for (var k = akislar.length - 1; k >= 0; k--){
+      var f = akislar[k]; f.t += dt * 1.1;
+      if (f.t >= 1){ f.b.flas = 1; akislar.splice(k, 1); continue; }
+      var pa = proj(f.a.p, ca, sa), pb = proj(f.b.p, ca, sa);
+      var mx = (pa[0] + pb[0]) / 2, my = (pa[1] + pb[1]) / 2 - R * 0.25;
+      var tt = f.t, x = (1-tt)*(1-tt)*pa[0] + 2*(1-tt)*tt*mx + tt*tt*pb[0], y = (1-tt)*(1-tt)*pa[1] + 2*(1-tt)*tt*my + tt*tt*pb[1];
+      ctx.strokeStyle = rgba(renk2, 0.18); ctx.lineWidth = cizgiK * 0.8;
+      ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.quadraticCurveTo(mx, my, pb[0], pb[1]); ctx.stroke();
+      ctx.fillStyle = rgba([255,255,255], 0.95);
+      ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, R * 0.022), 0, 6.283); ctx.fill();
+    }
+    ctx.lineWidth = cizgiK;
+    // yanıp sönen nöronlar
+    for (var n = 0; n < noktalar.length; n++){
+      var d = noktalar[n], q2 = proj(d.p, ca, sa), on = q2[2] > -0.2;
+      var par = 0.5 + 0.5 * Math.sin(zaman * d.h * 3 + d.faz);
+      d.flas = Math.max(0, (d.flas || 0) - dt * 1.5);
+      var al = (on ? 0.30 + 0.70 * par : 0.10 * par) + d.flas, rr = R * (0.010 + 0.012 * par + 0.025 * d.flas);
+      ctx.globalAlpha = Math.min(1, al) * 0.9;
+      ctx.drawImage(parlama(), q2[0] - rr * 5, q2[1] - rr * 5, rr * 10, rr * 10);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = rgba([235,255,245], Math.min(1, al));
+      ctx.beginPath(); ctx.arc(q2[0], q2[1], rr, 0, 6.283); ctx.fill();
+    }
+    if (!o.statik) requestAnimationFrame(ciz);
+  }
+  this.renk = function(c1, c2){ renk = c1; renk2 = c2 || c1; };
+  this.dur = function(){ calis = false; };
+  this.basla = function(){ if (!calis){ calis = true; son = 0; requestAnimationFrame(ciz); } };
+  agKur(); noktaKur(); boyut();
+  if (o.statik){ ciz(1000); return; }
+  window.addEventListener("resize", boyut);
+  document.addEventListener("visibilitychange", function(){ document.hidden ? self.dur() : self.basla(); });
+  requestAnimationFrame(ciz);
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  // ---- TAM beyinleri ----
+  var RENK={LONG:[[22,224,106],[120,255,170]], SHORT:[[255,77,87],[255,150,120]], FLAT:[[22,224,106],[56,224,224]]};
+  try{
+    var spB=document.getElementById("spBeyin"); if(spB) window._spBeyin=new Beyin(spB,{hiz:0.55,nokta:30,olcek:0.40,kalinlik:0.8});
+    var lg=document.getElementById("logoBeyin"); if(lg) new Beyin(lg,{hiz:0.4,yogunluk:0.5,nokta:6,olcek:0.46,kalinlik:0.6,fps:20});
+    var mb=document.getElementById("motorBeyin"); if(mb) window._motorBeyin=new Beyin(mb,{hiz:0.3,yogunluk:0.7,nokta:14,olcek:0.42,kalinlik:0.65,fps:24});
+    var spl=document.getElementById("splash"); if(spl) spl.addEventListener("click",function(){ spl.classList.add("hide"); setTimeout(function(){ if(spl.parentNode) spl.parentNode.removeChild(spl); if(window._spBeyin) window._spBeyin.dur(); },700); });
+    setTimeout(function(){ if(window._spBeyin) window._spBeyin.dur(); }, 5600);
+    // ikon: beyin + TAM (ana ekrana eklerken)
+    var ic=document.createElement("canvas"); ic.width=ic.height=192; ic.style.cssText="position:absolute;left:-9999px;width:192px;height:192px";
+    document.body.appendChild(ic);
+    var cx=ic.getContext("2d"); cx.fillStyle="#060a07"; cx.fillRect(0,0,192,192);
+    var ic2=document.createElement("canvas"); ic2.style.cssText="position:absolute;left:-9999px;width:192px;height:150px"; document.body.appendChild(ic2);
+    new Beyin(ic2,{statik:true,yogunluk:0.8,nokta:14,olcek:0.44,kalinlik:1.1,baslangic:0.9});
+    cx.drawImage(ic2,0,0,ic2.width,ic2.height,0,4,192,150);
+    var gr=cx.createLinearGradient(0,140,0,186); gr.addColorStop(0,"#ffffff"); gr.addColorStop(1,"#38e0e0");
+    cx.fillStyle=gr; cx.font="900 38px Consolas, monospace"; cx.textAlign="center"; cx.fillText("T A M",96,182);
+    var png=ic.toDataURL("image/png");
+    window._tamIkon=png;
+    var at=document.querySelector('link[rel="apple-touch-icon"]'); if(at) at.href=png;
+    var fv=document.createElement("link"); fv.rel="icon"; fv.href=png; document.head.appendChild(fv);
+    ic.remove(); ic2.remove();
+  }catch(e){}
+  var _sonRenk=null;
+  window._beyinRenk=function(yon){ if(yon===_sonRenk) return; _sonRenk=yon; var r=RENK[yon]||RENK.FLAT; if(window._motorBeyin) window._motorBeyin.renk(r[0],r[1]); };
+
+  var LS="tam_firebase_url";
+  var DEFAULT_URL="https://borsa-algoritma-default-rtdb.firebaseio.com/TheAlgoMind.json";
+  var url = localStorage.getItem(LS) || DEFAULT_URL;
+  var lastTs=0, lastRecv=0, timer=null;
+
+  var $=function(id){return document.getElementById(id);};
+  // açılış splash'ini göster-kapat
+  (function(){ setTimeout(function(){ var s=$("splash"); if(!s) return; s.classList.add("hide");
+    setTimeout(function(){ if(s&&s.parentNode) s.parentNode.removeChild(s); }, 800); }, 4600); })();
+  function fmt(n,d){ if(n===undefined||n===null||isNaN(n)) return "—"; return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function sign(n,d){ return (n>0?"+":"")+fmt(n,d); }
+
+  setInterval(function(){
+    $("clock").textContent=new Date().toLocaleTimeString("tr-TR",{hour12:false});
+    if(lastRecv){
+      var sn=Math.round((Date.now()-lastRecv)/1000);
+      $("lastSeen").textContent="son veri: "+(sn<2?"şimdi":sn+" sn önce");
+      if(Date.now()-lastRecv>45000){ setConn(false,"SİSTEM ERİŞİLMİYOR"); dim(true); }
+    }
+  },1000);
+
+  function setConn(on,txt){ $("connDot").className="dot "+(on?"on":"off"); $("connTxt").textContent=txt||(on?"CANLI BAĞLI":"BAĞLANTI YOK"); }
+  function dim(on){ $("app").classList.toggle("muted",!!on); }
+  function setTxt(id,v){ var e=$(id); e.textContent=(v&&(""+v).trim())?v:"—"; }
+
+  function normalize(u){
+    u=(u||"").trim(); if(!u) return "";
+    if(!/^https?:\/\//i.test(u)) u="https://"+u;
+    u=u.replace(/\/+$/,"");
+    if(!/\.json($|\?)/i.test(u)) u+="/TheAlgoMind.json";
+    return u;
+  }
+
+  function powColor(p){ return p>=70?"var(--green)":p>=50?"var(--yellow)":"var(--red)"; }
+
+  function renderB30(list){
+    var box=$("b30list"); box.innerHTML="";
+    if(!Array.isArray(list)||!list.length){ box.innerHTML='<div class="ozet">—</div>'; $("b30ozet").textContent=""; return; }
+    box.innerHTML='<div class="ipucu">D1–D6: fiyat seviyenin üstünde 🟢 / altında 🔴 · x/100 = sinyal dönüşüne yakınlık (100 = dönmek üzere)</div>';
+    var akt=list.filter(function(x){return x.d==="AL"||x.d==="SAT";});
+    var flat=list.filter(function(x){return !(x.d==="AL"||x.d==="SAT");});
+    akt.sort(function(a,b){return b.p-a.p;});
+    flat.sort(function(a,b){return Math.abs(a.flip||99)-Math.abs(b.flip||99);});
+    akt.concat(flat).forEach(function(x){
+      var active=(x.d==="AL"||x.d==="SAT");
+      var bcl=x.d==="AL"?"al":x.d==="SAT"?"sat":"flat";
+      var btxt=x.d==="AL"?"AL":x.d==="SAT"?"SAT":"—";
+      var dots=""; (x.D||[]).forEach(function(v){ dots+='<i class="d '+(v===true?"up":v===false?"dn":"na")+'"></i>'; });
+      var flipTxt="";
+      var yk=(x.yk!=null)?x.yk:Math.round(100*Math.max(0,1-Math.abs(x.flip||0)/5));
+      if(x.d==="AL") flipTxt='<span class="flip r">SAT\'a '+yk+'/100</span>';
+      else if(x.d==="SAT") flipTxt='<span class="flip g">AL\'a '+yk+'/100</span>';
+      var kz=active?('<span class="pn '+(x.p>=0?"g":"r")+'">K/Z %'+sign(x.p,2)+'</span>'):'<span></span>';
+      var gir=active?('giriş '+fmt(x.g,2)):'nakit';
+      var r=document.createElement("div"); r.className="brow";
+      r.innerHTML=
+        '<div class="l1"><span class="sym">'+x.s+'</span><span class="bdg '+bcl+'">'+btxt+'</span><span class="anl">'+fmt(x.f,2)+'</span></div>'
+        +'<div class="l2"><span>'+gir+'</span>'+kz+'</div>'
+        +'<div class="l3"><span class="dots">'+dots+'</span>'+flipTxt+'</div>';
+      box.appendChild(r);
+    });
+    $("b30ozet").textContent=akt.length+" pozisyonda · "+flat.length+" nakit";
+  }
+
+  function fmtK(n){ n=Number(n)||0; return Math.round(n).toLocaleString("tr-TR"); }
+  function renderBaglam(b){
+    var art=$("bArt"), dus=$("bDus"); if(art) art.textContent=(b.art!=null?b.art:"—"); if(dus) dus.textContent=(b.dus!=null?b.dus:"—");
+    var vw=$("bVwap");
+    if(vw){ if(b.vwap){ vw.textContent=fmt(b.vwap,1)+(b.vwap_ust?" ÜST":" ALT"); vw.className="v "+(b.vwap_ust?"g":"r"); } else { vw.textContent="—"; vw.className="v"; } }
+    var oi=$("bOi");
+    if(oi){ if(b.oi){ var a=b.oi_dir>0?"▲":b.oi_dir<0?"▼":"•"; oi.textContent=fmtK(b.oi)+" "+a; oi.className="v "+(b.oi_dir>0?"g":b.oi_dir<0?"r":""); } else { oi.textContent="—"; oi.className="v"; } }
+    var ak=$("bAkis");
+    if(ak){ if(b.akis==="ALICI"){ ak.textContent="ALICI ▲"; ak.className="v g"; }
+      else if(b.akis==="SATICI"){ ak.textContent="SATICI ▼"; ak.className="v r"; }
+      else if(b.akis==="DENGE"){ ak.textContent="denge •"; ak.className="v y"; }
+      else { ak.textContent="—"; ak.className="v"; } }
+    var fk=$("bFk");
+    if(fk){ if(b.fk){ fk.textContent=fmt(b.fk,1)+(b.fk_deg?" "+b.fk_deg:""); } else { fk.textContent="—"; } }
+    var kb=$("kaliteBox"), kt=$("kaliteTxt"), ks=$("kaliteSkor");
+    if(kb){ var sk=b.kalite_skor||0, et=b.kalite||"—";
+      kt.textContent=(b.kalite_ikon?b.kalite_ikon+" ":"")+"HAREKET: "+et;
+      ks.textContent=sk?("%"+sk+"/100"):"";
+      var kcol=/YÜKSEL|BOĞA|ALIM/i.test(et)?"#16e06a":/DÜŞ|AYI|SATIŞ/i.test(et)?"#ff4d57":"#ffd23d", kI=kalIbre(Math.max(0,Math.min(100,sk)),kcol);
+      $("kaliteIbre").innerHTML=kI.svg; $("kaliteYz").textContent=sk?("%"+sk):"—"; $("kaliteYz").style.color=kI.renk;
+      ks.textContent=sk?("KALİTE · "+kI.ad):""; ks.style.color=kI.renk;
+      kb.className="kalite "+(!sk?"":kcol==="#16e06a"?"g":kcol==="#ff4d57"?"r":"y"); }
+  }
+  function kalIbre(sk,col){ var cx=80,cy=80,R=62, z=[[0,45,"#ff9a3c","ZAYIF"],[45,65,"#ffd447","ORTA"],[65,100,col,"GÜÇLÜ"]], ak=sk>=65?2:sk>=45?1:0, s="";
+  function nk(v,r){ var a=Math.PI*(1-v/100); return [cx+r*Math.cos(a), cy-r*Math.sin(a)]; }
+  z.forEach(function(q,i){ var a=nk(q[0]+(i?0.8:0),R), b=nk(q[1]-(i<2?0.8:0),R);
+    s+='<path d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="'+q[2]+'" stroke-width="13" stroke-linecap="butt" opacity="'+(i===ak?1:.28)+'"'+(i===ak?' style="filter:drop-shadow(0 0 5px '+q[2]+')"':'')+'/>'; });
+  var u=nk(Math.max(1.5,Math.min(98.5,sk)),R-20);
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+u[0].toFixed(1)+'" y2="'+u[1].toFixed(1)+'" stroke="'+z[ak][2]+'" stroke-width="4" stroke-linecap="round" style="transition:all .8s"/>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="#05080a" stroke="'+z[ak][2]+'" stroke-width="3"/>'
+    +'<text x="'+(cx-R)+'" y="'+(cy+15)+'" fill="#86a397" font-size="10" text-anchor="middle">0</text><text x="'+(cx+R)+'" y="'+(cy+15)+'" fill="#86a397" font-size="10" text-anchor="middle">100</text>';
+  return {svg:s, renk:z[ak][2], ad:z[ak][3]}; }
+  function renderRontgen(d){
+    var g=$("lvlGrid");
+    if(g){
+      var arr=Array.isArray(d.rontgen)?d.rontgen:[]; g.innerHTML="";
+      arr.forEach(function(x){
+        var cls=x.ust?"g":"r", p1=(x.ad==="PATRON 1")?" p1":"";
+        var ad=(x.ad==="PATRON 1")?"👑 PATRON 1":x.ad;
+        g.innerHTML+='<div class="lvl'+p1+'"><div class="l">'+ad+'</div><div class="v '+cls+'">'+fmt(x.v,2)+'</div></div>';
+      });
+    }
+    var pv=$("palaVal");
+    if(pv){ if(d.pala){ pv.textContent=fmt(d.pala.v,2); pv.className=d.pala.ust?"g":"r"; } else { pv.textContent="—"; pv.className=""; } }
+  }
+
+  // ===== ISI HARİTASI =====
+  function heatColor(y){ var t=Math.max(-1,Math.min(1,(Number(y)||0)/3));
+    return t>=0 ? "rgb("+(14+10*t|0)+","+(40+150*t|0)+","+(22+60*t|0)+")" : "rgb("+(40+170*-t|0)+",22,"+(26+20*-t|0)+")"; }
+  function renderHeat(list){
+    var box=$("heat"); if(!box) return; box.innerHTML="";
+    if(!Array.isArray(list)||!list.length){ $("heatleg").textContent=""; return; }
+    var a=list.slice().sort(function(p,q){return (q.y||0)-(p.y||0);}), art=0, dus=0;
+    a.forEach(function(x){
+      var y=Number(x.y)||0; if(y>0)art++; else if(y<0)dus++;
+      var t=document.createElement("div"); t.className="tile"+(x.d==="AL"?" al":x.d==="SAT"?" sat":"");
+      t.style.background=heatColor(y);
+      var k=(x.d==="AL"||x.d==="SAT")?("%"+sign(x.p,2)):"";
+      t.innerHTML='<div class="s">'+x.s+'</div><div class="k">'+k+'</div>';
+      box.appendChild(t);
+    });
+    $("heatleg").textContent="renk: günlük değişim  ·  çerçeve: elindeki pozisyon  ·  rakam: K/Z";
+  }
+  // ===== GÜÇ KADRANI =====
+  var GDIL=[[0,20,"#ff4d5a","GÜÇLÜ SATIŞ"],[20,40,"#ff8a4c","SATIŞ"],[40,60,"#ffd447","DENGE"],[60,80,"#9be86a","ALIŞ"],[80,100,"#16e06a","GÜÇLÜ ALIŞ"]];
+  function gaugeKur(){
+    var sv=$("gsv"); if(!sv||sv.firstChild) return;
+    function nk(v,r){ var a=Math.PI*(1-v/100); return [110+r*Math.cos(a),110-r*Math.sin(a)]; }
+    var o="", R=88;
+    GDIL.forEach(function(z,i){ var a=nk(z[0]+(i?0.8:0),R), b=nk(z[1]-(i<4?0.8:0),R);
+      o+='<path class="seg" id="gs'+i+'" d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="'+z[2]+'" stroke-width="15"/>'; });
+    for(var v=0;v<=100;v+=10){ var p1=nk(v,72), p2=nk(v,v%50?76:79); o+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#3b5650" stroke-width="'+(v%50?1:2)+'"/>'; }
+    o+='<text x="14" y="122" fill="#ff8a92" font-size="10" font-weight="700">SATIŞ</text><text x="206" y="122" text-anchor="end" fill="#7ff0ae" font-size="10" font-weight="700">ALIŞ</text>';
+    o+='<g class="ig" id="gaugeNeedle"><line x1="110" y1="110" x2="110" y2="30" stroke="#d6efdd" stroke-width="3.5" stroke-linecap="round" id="igl"/></g><circle cx="110" cy="110" r="8" fill="#0b1215" stroke="#d6efdd" stroke-width="3" id="igc"/>';
+    sv.innerHTML=o;
+  }
+  function renderGauge(p){
+    gaugeKur(); var n=$("gaugeNeedle"); if(!n) return;
+    var z=0; GDIL.forEach(function(x,i){ if(p>=x[0]) z=i; });
+    GDIL.forEach(function(x,i){ var e=$("gs"+i); e.style.opacity=i===z?1:.42; e.style.filter=i===z?"drop-shadow(0 0 5px "+x[2]+")":"none"; });
+    var renk=GDIL[z][2], ib=Math.max(4,Math.min(96,p));
+    n.style.transform="rotate("+(-90+180*ib/100)+"deg)"; $("igl").setAttribute("stroke",renk); $("igc").setAttribute("stroke",renk);
+    var sat=100-p, al=p;
+    $("gDom").textContent=p<45?("SATIŞ %"+sat):p>55?("ALIŞ %"+al):"DENGE"; $("gDom").style.color=renk;
+    $("powSat").style.width=sat+"%"; $("powAl").style.width=al+"%";
+    $("powS").textContent="Satış %"+sat; $("powA").textContent="Alış %"+al;
+    return renk;
+  }
+  // ===== MİNİ VİOP GRAFİĞİ =====
+  var GRF={n:180, d:null};
+  function grfAyarla(n, uzunluk){
+    GRF.n=Math.max(20,Math.min(uzunluk||480,Math.round(n)));
+    document.querySelectorAll("#zoom span").forEach(function(z){ z.className=(+z.getAttribute("data-n")===GRF.n)?"a":""; });
+    if(GRF.d) renderChart(GRF.d);
+  }
+  function renderChart(d){
+    GRF.d=d;
+    var sv=$("miniChart"); if(!sv) return;
+    var tum=Array.isArray(d.seri)?d.seri:[];
+    if(tum.filter(function(v){return v>0;}).length<5){ sv.innerHTML='<text x="50%" y="104" text-anchor="middle" fill="#6d8a76" font-size="13">grafik verisi bekleniyor</text>'; return; }
+    // her noktanın pozisyonu (koşulardan aç)
+    var pz=new Array(tum.length), kos=Array.isArray(d.seri_poz)?d.seri_poz:[], k=0, cur=0;
+    for(var i=0;i<tum.length;i++){ while(k<kos.length&&kos[k][0]<=i){ cur=kos[k][1]; k++; } pz[i]=cur; }
+    var pozVar=kos.length>0;
+    var n=Math.min(GRF.n,tum.length), bas=tum.length-n, seri=tum.slice(bas), pzs=pz.slice(bas);
+    var dk=n>=60?(n%60?(n/60).toFixed(1).replace(".",","):n/60)+" SAAT":n+" DK";
+    $("grfBas").textContent="📈 VİOP X30 · SON "+dk;
+    var W=Math.max(280,sv.clientWidth||400), H=200, L=4, R=W-58;
+    sv.setAttribute("viewBox","0 0 "+W+" "+H);
+    var gec=seri.filter(function(v){return v>0;}), lo=Math.min.apply(null,gec), hi=Math.max.apply(null,gec);
+    var lv=Array.isArray(d.seviyeler)?d.seviyeler:[], poz=d.yon==="LONG"||d.yon==="SHORT";
+    var ek=[]; if(poz&&d.giris>0) ek.push(d.giris); if(poz&&d.stop>0) ek.push(d.stop);
+    lv.forEach(function(x){ if(x.g) ek.push(x.v); });
+    ek.forEach(function(v){ var p=(hi-lo)*0.6+5; if(v>lo-p&&v<hi+p){ lo=Math.min(lo,v); hi=Math.max(hi,v); } });
+    var pad=(hi-lo)*0.08||5; lo-=pad; hi+=pad;
+    function Y(v){ return (H-22)-(v-lo)/(hi-lo)*(H-30); }
+    function X(i){ return L+i/(n-1)*(R-L); }
+    var RN={"1":"#16e06a","-1":"#ff4d57","0":"#6f8a83"};
+    var h='<defs>'; ["1","-1","0"].forEach(function(c){ h+='<linearGradient id="wg'+c.replace("-","m")+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+RN[c]+'" stop-opacity=".24"/><stop offset="1" stop-color="'+RN[c]+'" stop-opacity="0"/></linearGradient>'; }); h+='</defs>';
+    var etk=[];
+    lv.forEach(function(x){ if(x.v<lo||x.v>hi) return; var y=Y(x.v);
+      h+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="'+(x.g?"#ffd23d":(x.t==="R"?"#ff4d57":"#16e06a"))+'" stroke-width="'+(x.g?1.3:0.8)+'" stroke-dasharray="'+(x.g?"":"3 5")+'" opacity="'+(x.g?.85:.4)+'"/>';
+      etk.push({y:y,t:(x.g?"★":"")+Math.round(x.v),c:x.g?"#ffd23d":"#6d8a76"}); });
+    function hat(v,c,ad){ if(!(v>0)||v<lo||v>hi) return; var y=Y(v);
+      h+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="1.3" stroke-dasharray="6 4"/>';
+      etk.push({y:y,t:ad+" "+Math.round(v),c:c}); }
+    if(poz){ hat(d.giris,"#38e0e0","giriş"); hat(d.stop,"#ff4d57","stop"); }
+    // saat etiketleri
+    var sonEt=-999;
+    (Array.isArray(d.seri_et)?d.seri_et:[]).forEach(function(e){ var ii=e[0]-bas; if(ii<0||ii>=n) return; var xx=X(ii);
+      if(xx<18||xx>R-14||xx-sonEt<52) return; sonEt=xx; h+='<text x="'+xx+'" y="'+(H-5)+'" text-anchor="middle" fill="#4f6c62" font-size="10">'+e[1]+'</text>'; });
+    // pozisyona göre renkli parçalar
+    var parca=[], b0=0;
+    for(var i=1;i<=n;i++){ if(i===n||pzs[i]!==pzs[b0]){ parca.push([b0,i-1,pzs[b0]]); b0=i; } }
+    var trendRenk=seri[n-1]>=seri[0]?"1":"-1";
+    parca.forEach(function(p,j){
+      var a=p[0], b=Math.min(n-1,p[1]+(j<parca.length-1?1:0)), key=pozVar?String(p[2]):trendRenk, pts=[];
+      for(var q=a;q<=b;q++) if(seri[q]>0) pts.push(X(q).toFixed(1)+","+Y(seri[q]).toFixed(1));
+      if(pts.length<2) return;
+      h+='<polygon points="'+X(a).toFixed(1)+','+(H-22)+' '+pts.join(" ")+' '+X(b).toFixed(1)+','+(H-22)+'" fill="url(#wg'+key.replace("-","m")+')"/>';
+      h+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+RN[key]+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      if(pozVar&&j>0){ var xx=X(a), yy=Y(seri[a]);
+        if(p[2]===1) h+='<path d="M'+xx+' '+(yy+7)+' l-5 8 h10 z" fill="#16e06a"/>';
+        else if(p[2]===-1) h+='<path d="M'+xx+' '+(yy-7)+' l-5 -8 h10 z" fill="#ff4d57"/>';
+        else h+='<circle cx="'+xx+'" cy="'+yy+'" r="3.5" fill="#0b1215" stroke="#9fb8af" stroke-width="1.6"/>'; }
+    });
+    // sağ etiketler (üst üste binmesin)
+    var son=seri[n-1], sy=Y(son), pc=RN[pozVar?String(pzs[n-1]):trendRenk], ARA=13;
+    var ust=etk.filter(function(e){return e.y<sy;}).sort(function(a,b){return b.y-a.y;}), alt=etk.filter(function(e){return e.y>=sy;}).sort(function(a,b){return a.y-b.y;});
+    var sn=sy-11-ARA/2; ust.forEach(function(e){ e.y=Math.min(e.y,sn); sn=e.y-ARA; });
+    sn=sy+11+ARA/2; alt.forEach(function(e){ e.y=Math.max(e.y,sn); sn=e.y+ARA; });
+    ust.concat(alt).forEach(function(e){ if(e.y>6&&e.y<H-18) h+='<text x="'+(W-2)+'" y="'+(e.y+4)+'" text-anchor="end" fill="'+e.c+'" font-size="10.5" font-weight="700">'+e.t+'</text>'; });
+    h+='<circle cx="'+X(n-1)+'" cy="'+sy+'" r="3.5" fill="'+pc+'"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>';
+    h+='<rect x="'+(R+4)+'" y="'+(sy-10)+'" width="'+(W-R-6)+'" height="20" rx="6" fill="'+pc+'"/><text x="'+(R+4+(W-R-6)/2)+'" y="'+(sy+4)+'" text-anchor="middle" font-size="11.5" font-weight="900" fill="#05080a">'+Math.round(son)+'</text>';
+    sv.innerHTML=h;
+  }
+  // yakınlaştırma: düğmeler + iki parmak + fare tekerleği
+  (function(){
+    document.querySelectorAll("#zoom span").forEach(function(z){ z.onclick=function(){ grfAyarla(+z.getAttribute("data-n"), GRF.d&&GRF.d.seri?GRF.d.seri.length:480); }; });
+    var sv=$("miniChart"); if(!sv) return;
+    var d0=null, n0=180;
+    function mes(t){ var a=t[0], b=t[1]; return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); }
+    sv.addEventListener("touchstart",function(e){ if(e.touches.length===2){ d0=mes(e.touches); n0=GRF.n; } },{passive:true});
+    sv.addEventListener("touchmove",function(e){ if(e.touches.length===2&&d0){ e.preventDefault(); grfAyarla(n0*d0/mes(e.touches), GRF.d&&GRF.d.seri?GRF.d.seri.length:480); } },{passive:false});
+    sv.addEventListener("touchend",function(e){ if(e.touches.length<2) d0=null; });
+    sv.addEventListener("wheel",function(e){ e.preventDefault(); grfAyarla(GRF.n*(e.deltaY>0?1.15:0.87), GRF.d&&GRF.d.seri?GRF.d.seri.length:480); },{passive:false});
+    window.addEventListener("resize",function(){ if(GRF.d) renderChart(GRF.d); });
+  })();
+  // ===== BINANCE SPARKLINE =====
+  function sparkSvg(seri){
+    if(!Array.isArray(seri)||seri.length<3) return "";
+    var lo=Math.min.apply(null,seri), hi=Math.max.apply(null,seri), r=(hi-lo)||1;
+    var pts=seri.map(function(v,i){return (i/(seri.length-1)*100).toFixed(1)+","+(30-(v-lo)/r*26).toFixed(1);}).join(" ");
+    var c=seri[seri.length-1]>=seri[0]?"#16e06a":"#ff4d57";
+    return '<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  // ===== TÜM PİYASA =====
+  function renderDunya(list){
+    var box=$("dunya"); if(!box) return;
+    if(!Array.isArray(list)||!list.length){ box.innerHTML='<div class="ozet">—</div>'; return; }
+    var h="", g=null;
+    list.forEach(function(x){
+      if(x.g!==g){ if(g!==null) h+='</div>'; g=x.g; h+='<div class="grp">— '+g+' —</div><div class="dg">'; }
+      var bg=x.d?"#111a14":heatColor(x.p);
+      var v=Math.abs(x.v)>=100000?Math.round(x.v).toLocaleString("tr-TR"):fmt(x.v,Math.abs(x.v)<100?2:1);
+      h+='<div class="dt" style="background:'+bg+'"><div class="a">'+x.a+'</div><div class="v">'+v+'</div>'+(x.d?'':'<div class="p">%'+sign(x.p,2)+'</div>')+'</div>';
+    });
+    box.innerHTML=h+'</div>';
+  }
+  function render(d){
+    // zaman & döngü
+    setTxt("zaman", d.zaman); setTxt("dongu", d.dongu);
+    // makro
+    setTxt("makro", d.makro);
+    // motor
+    var yon=d.yon||"—";
+    $("posCard").className="pos "+(yon==="LONG"?"long":yon==="SHORT"?"short":"flat");
+    if(window._beyinRenk) window._beyinRenk(yon==="LONG"||yon==="SHORT"?yon:"FLAT");
+    $("yon").textContent=yon;
+    if(yon==="LONG"||yon==="SHORT"){
+      if(d.stop_yakin!=null){
+        var sy2=d.stop_yakin, sc=sy2>=75?"var(--red)":sy2>=40?"var(--yellow)":"var(--green)";
+        $("posAlt").innerHTML="giriş "+fmt(d.giris,0)+"  ·  stop'a yakınlık <b style='color:"+sc+"'>"+sy2+"/100</b>";
+      } else { $("posAlt").textContent="giriş "+fmt(d.giris,2)+"  ·  stop "+fmt(d.stop,2); }
+    }
+    else { $("posAlt").textContent="pozisyon yok — nakitte"; }
+    var kc=$("karCard");
+    if(yon==="LONG"||yon==="SHORT"){
+      kc.className="kar "+(d.kar_puan>=0?"g":"r");
+      $("karPuan").textContent=sign(d.kar_puan,2)+" puan";
+      $("karPct").textContent="(%"+sign(d.kar_yuzde,2)+")";
+    } else { kc.className="kar n"; $("karPuan").textContent="nakit"; $("karPct").innerHTML="&nbsp;"; }
+    $("viop").textContent=fmt(d.viop,2); window._x30=d.viop; $("xu100").textContent=fmt(d.xu100,2);
+    renderPerf(d.perf||{});
+    renderDonus((yon==="LONG"||yon==="SHORT")&&d.kapanis_ihtimal!=null?d.kapanis_ihtimal:null);
+    // röntgen
+    var tr=d.trend||"—";
+    $("trend").textContent=(tr==="BOĞA"?"🐂 ":tr==="AYI"?"🐻 ":"")+"ANA TREND: "+tr;
+    $("trend").style.color=tr==="BOĞA"?"var(--green)":tr==="AYI"?"var(--red)":"var(--text)";
+    renderRontgen(d);
+    var p=Math.max(0,Math.min(100,d.guc_pct||0));
+    var gRenk=renderGauge(Math.round(p));
+    $("powMod").textContent=d.mod||"—"; $("powMod").style.color=gRenk||powColor(p);
+    $("powYon").textContent=(d.onay||0)+"/7 çizgi"+(d.guc_yon?" · "+d.guc_yon:"");
+    // bağlam
+    $("usdtry").textContent=d.usdtry?fmt(d.usdtry,4):"—";
+    $("xu100usd").textContent=d.xu100usd?fmt(d.xu100usd,1):"—";
+    function pc(id,v){ var e=$(id); if(!e)return; if(v===undefined||v===null){e.textContent="—";return;} e.textContent="%"+sign(v,2); e.style.color=v>0?"var(--green)":v<0?"var(--red)":"var(--dim)"; }
+    pc("xbank",d.xbank); pc("xusin",d.xusin); pc("xhold",d.xhold); pc("xkmya",d.xkmya);
+    pc("xutek",d.xutek); pc("xuhiz",d.xuhiz); pc("altin",d.altin); pc("petrol",d.petrol); pc("eur",d.eur);
+    renderBaglam(d.baglam||{});
+    // yorum
+    setTxt("yorum", d.yorum);
+    // veri
+    var ok=(d.veri==="AKIYOR");
+    $("veriChip").className="veri "+(ok?"ok":"no"); $("veriDot").className="dot "+(ok?"on":"off");
+    $("veriTxt").textContent=ok?"VERİ AKIYOR":"VERİ AKIŞI DURDU";
+    // bist30
+    var _k1=JSON.stringify(d.bist30||[]); if(_k1!==window._sonB30){ window._sonB30=_k1; renderB30(d.bist30); renderHeat(d.bist30); }
+    var _k2=JSON.stringify([d.seri,d.seri_poz,d.seviyeler,d.giris,d.stop,d.yon]); if(_k2!==window._sonGrf){ window._sonGrf=_k2; renderChart(d); }
+    // özlü söz
+    if(d.soz && d.soz!==window._sonSoz){ window._sonSoz=d.soz; var st=$("sozT"); st.style.opacity=0;
+      setTimeout(function(){ st.textContent="“ "+d.soz+" ”"; st.style.opacity=1; },450); }
+    $("sozBox").className="soz"+(d.soz_uyari?" uyari":"");
+    var _k3=JSON.stringify(d.dunya||[]); if(_k3!==window._sonDny){ window._sonDny=_k3; renderDunya(d.dunya); }
+  }
+
+  function tick(){
+    if(!url){ setConn(false,"ADRES YOK — ⚙ AYAR"); dim(true); return; }
+    fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      if(!d||typeof d!=="object"){ setConn(false,"VERİ YOK (bot gönderiyor mu?)"); return; }
+      if(d.ts&&d.ts!==lastTs) lastTs=d.ts;
+      lastRecv=Date.now(); setConn(true,"CANLI BAĞLI"); dim(false); render(d);
+    }).catch(function(){ if(!lastRecv) setConn(false,"BAĞLANILAMADI"); });
+  }
+  function start(){ if(timer) clearInterval(timer); tick(); timer=setInterval(tick,5000); }
+
+  var _gear=$("gear"); if(_gear) _gear.onclick=function(){ $("urlInput").value=url; $("err").textContent=""; $("mask").classList.add("show"); };
+  $("cancel").onclick=function(){ $("mask").classList.remove("show"); };
+  $("save").onclick=function(){
+    var u=normalize($("urlInput").value);
+    if(!/^https:\/\/.+\.json/i.test(u)){ $("err").textContent="Geçerli bir Firebase adresi gir (https ile başlamalı)."; return; }
+    url=u; localStorage.setItem(LS,u); $("mask").classList.remove("show"); lastRecv=0; lastTs=0; start();
+  };
+
+  try{
+    var ico="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#16e06a'/><stop offset='1' stop-color='#38e0e0'/></linearGradient></defs><rect width='192' height='192' rx='42' fill='#060a07'/><g transform='translate(0,16) scale(0.8)'><path d='M120 28 C96 18 78 24 70 42 C52 40 42 56 50 70 C36 78 36 100 52 108 C48 124 62 138 80 134 C88 150 112 152 120 138 C128 152 152 150 160 134 C178 138 192 124 188 108 C204 100 204 78 190 70 C198 56 188 40 170 42 C162 24 144 18 120 28 Z' fill='rgba(22,224,106,0.06)' stroke='url(#g)' stroke-width='6' stroke-linejoin='round'/><path d='M120 32 C110 62 128 84 116 108 C108 126 124 132 120 140' fill='none' stroke='url(#g)' stroke-width='4' opacity='0.6'/><circle cx='120' cy='92' r='7' fill='#16e06a'/><circle cx='96' cy='70' r='6' fill='#38e0e0'/><circle cx='144' cy='66' r='6' fill='#38e0e0'/><circle cx='78' cy='104' r='6' fill='#16e06a'/><circle cx='162' cy='106' r='6' fill='#16e06a'/><circle cx='108' cy='122' r='5' fill='#38e0e0'/><circle cx='132' cy='120' r='5' fill='#38e0e0'/></g></svg>");
+    var mf={name:"TAM · TheAlgoMind",short_name:"TAM",display:"standalone",background_color:"#060a07",theme_color:"#060a07",orientation:"portrait",start_url:".",icons:[{src:(window._tamIkon||ico),sizes:"192x192",type:(window._tamIkon?"image/png":"image/svg+xml")}]};
+    var link=document.createElement("link"); link.rel="manifest"; link.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/json"}));
+    document.head.appendChild(link);
+  }catch(e){}
+
+
+
+  // ===== 1 SAATTE DÖNÜŞ İHTİMALİ (0-30 ölçek, normali ~%5,5) =====
+  var DDIL=[[0,5,"#16e06a","DÜŞÜK"],[5,10,"#ffd23d","NORMAL"],[10,15,"#ff9a3c","ARTIYOR"],[15,30,"#ff4d57","YÜKSEK"]];
+  (function(){
+    function nk(v,r){ var a=Math.PI*(1-v/30); return [110+r*Math.cos(a),110-r*Math.sin(a)]; }
+    var o="", R=88;
+    DDIL.forEach(function(z,i){ var a=nk(z[0]+(i?0.25:0),R), b=nk(z[1]-(i<3?0.25:0),R);
+      o+='<path id="ds'+i+'" d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' A'+R+' '+R+' 0 '+(z[1]-z[0]>15?1:0)+' 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="'+z[2]+'" stroke-width="15" style="transition:opacity .5s"/>'; });
+    [[5.5,"1×"],[16.5,"3×"]].forEach(function(m){ var p=nk(m[0],103), q=nk(m[0],64), r2=nk(m[0],96);
+      o+='<line x1="'+q[0].toFixed(1)+'" y1="'+q[1].toFixed(1)+'" x2="'+r2[0].toFixed(1)+'" y2="'+r2[1].toFixed(1)+'" stroke="#9fb8ad" stroke-width="1" stroke-dasharray="2 2"/>'
+       +'<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3).toFixed(1)+'" text-anchor="middle" fill="#9fb8ad" font-size="9" font-weight="700">'+m[1]+'</text>'; });
+    o+='<text x="14" y="122" fill="#7ff0ae" font-size="10" font-weight="700">%0</text><text x="206" y="122" text-anchor="end" fill="#ff8a92" font-size="10" font-weight="700">%30+</text>';
+    o+='<g id="dign" style="transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-origin:110px 110px"><line x1="110" y1="110" x2="110" y2="30" stroke="#d6efdd" stroke-width="3.5" stroke-linecap="round" id="digl"/></g><circle cx="110" cy="110" r="8" fill="#0e150f" stroke="#d6efdd" stroke-width="3" id="digc"/>';
+    $("dsv").innerHTML=o;
+  })();
+  var PF={};
+  function pTl(v){ return (v>0?"+":v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString("tr-TR")+" ₺"; }
+  function pc(v){ return v>0?"g":v<0?"r":""; }
+  var PDON=[["Bugün","gun"],["Bu hafta","hafta"],["Bu ay","ay"],["Son 3 ay","uc_ay"],["Toplam","toplam"]];
+  function viopHesap(){ var vp=PF.viop, T=$("vhT"); if(!vp||!T||!vp.toplam) return;
+    var k=Math.max(0,+$("vhK").value||0), o=Math.max(0,+$("vhO").value||0)/10000, nm=Math.max(0,+$("vhN").value||0)/100, tor=Math.max(0,+$("vhT0").value||0)/100;
+    var x30=+window._x30||0, kd=x30*(vp.carpan||10), tk=kd*tor, oto=$("vhA").checked;
+    if(oto&&tk>0) $("vhB").value=Math.round(k*tk);
+    $("vhB").disabled=oto&&tk>0;
+    var bk=Math.max(0,+$("vhB").value||0);
+    $("vhI").innerHTML=x30?('Canlı X30 <b>'+x30.toLocaleString("tr-TR")+'</b> · 1 kontrat değeri <b>'+Math.round(kd).toLocaleString("tr-TR")+' ₺</b> · 1 kontrat teminatı <b>'+Math.round(tk).toLocaleString("tr-TR")+' ₺</b> · '+k+' kontrat teminatı <b>'+Math.round(k*tk).toLocaleString("tr-TR")+' ₺</b>'):"Canlı X30 fiyatı bekleniyor…";
+    try{ localStorage.setItem("tam_tor",tor*100); localStorage.setItem("tam_oto",oto?1:0); }catch(e){}
+    try{ localStorage.setItem("tam_kontrat",k); localStorage.setItem("tam_komisyon",o*10000); localStorage.setItem("tam_bakiye",bk); localStorage.setItem("tam_nema",nm*100); }catch(e){}
+    var h='<table class="ptab"><tr><th>DÖNEM</th><th>KOMİSYON</th><th>NEMA</th><th>NET KÂR</th></tr>';
+    PDON.forEach(function(x){ var v=vp[x[1]]; if(!v) return; var br=v.p*vp.carpan*k, km=v.ciro*vp.carpan*k*o, ne=bk*nm*(v.gun_sayi||0)/365, nt=br-km+ne;
+      h+='<tr><td>'+x[0]+'</td><td class="r">'+(km?"−"+Math.round(km).toLocaleString("tr-TR")+" ₺":"0 ₺")+'</td><td class="g">'+pTl(ne)+'</td><td class="'+pc(nt)+'"><b>'+pTl(nt)+'</b>'+(bk?'<div style="font-size:10px;opacity:.85">%'+sign(nt/bk*100,1)+'</div>':'')+'</td></tr>'; });
+    T.innerHTML=h+'</table>'; }
+  function perfAc(){ var pf=PF; if(!pf.adet) return;
+    var h='<div class="fbas" style="color:var(--cyan)">📊 PERFORMANS</div><table class="ptab"><tr><th>DÖNEM</th><th>XU100 PUAN</th><th>YÜZDE</th><th>İŞLEM</th></tr>';
+    PDON.forEach(function(x){ var v=pf[x[1]]||{}; h+='<tr><td>'+x[0]+'</td><td class="'+pc(v.p)+'">'+sign(v.p,0)+'</td><td class="'+pc(v.y)+'">%'+sign(v.y,2)+'</td><td>'+(v.n||0)+'</td></tr>'; });
+    h+='</table><div class="fnot">Sistem testi ile aynı hesap · XU100 puanı · yüzde dönem başındaki XU100\'e göre · toplam '+pf.bas+'\'ten beri</div>';
+    var vp=pf.viop||{};
+    if(vp.toplam){ var kk=5,ko=1,kb=100000,kn=35,kt=12,ka=1; try{ kk=+localStorage.getItem("tam_kontrat")||5; ko=+localStorage.getItem("tam_komisyon")||1; kb=+(localStorage.getItem("tam_bakiye")||100000); kn=+(localStorage.getItem("tam_nema")||35); kt=+(localStorage.getItem("tam_tor")||12); ka=+(localStorage.getItem("tam_oto")||1); }catch(e){}
+      h+='<div class="pbas2">💰 VİOP KÂR HESAPLAYICI</div><div class="fnot" style="margin:0 0 8px">Bu sinyallerle X30YVADE işlenseydi</div>'
+        +'<div class="vhi"><label>KONTRAT<input id="vhK" type="number" inputmode="numeric" min="1" step="1" value="'+kk+'"></label>'
+        +'<label>KOMİSYON (ON BİNDE)<input id="vhO" type="number" inputmode="decimal" min="0" step="0.1" value="'+ko+'"></label></div>'
+        +'<div class="vhi"><label>TEMİNAT ORANI %<input id="vhT0" type="number" inputmode="decimal" min="0" step="0.5" value="'+kt+'"></label>'
+        +'<label class="vot"><input id="vhA" type="checkbox" '+(ka?"checked":"")+'><span>HESAP = TEMİNAT<br>(otomatik)</span></label></div>'
+        +'<div class="vhi"><label>HESAPTAKİ PARA ₺<input id="vhB" type="number" inputmode="numeric" min="0" step="1000" value="'+kb+'"></label>'
+        +'<label>NEMA YILLIK %<input id="vhN" type="number" inputmode="decimal" min="0" step="0.5" value="'+kn+'"></label></div>'
+        +'<div class="fnot" id="vhI" style="margin:0 0 8px"></div><button class="ptn" style="border:0;width:100%;margin:0 0 10px" id="vhH">HESAPLA</button><div id="vhT"></div>'
+        +'<div class="fnot">Sinyal XU100\'den, işlem bir sonraki dakikanın X30YVADE açılışından. Vade son günü 17:45\'te kapatılıp ertesi gün 09:45\'te aynı yönde açılır; vade geçişindeki sahte sıçrama hesaba girmez. 1 puan = '+vp.carpan+' TL/kontrat. Nema: hesaptaki para × yıllık oran × geçen gün / 365 (kurumunun oranını yaz). Teminat = canlı X30 × 10 × teminat oranı (Takasbank BIST30 ~%12). BSMV ve kayma dahil değil. Toplam '+vp.bas+'\'dan beri.</div>'; }
+    $("fIc").innerHTML=h; $("fMask").classList.add("show");
+    if($("vhK")){ ["vhK","vhO","vhB","vhN","vhT0"].forEach(function(i){ $(i).oninput=viopHesap; }); $("vhA").onchange=viopHesap; $("vhH").onclick=viopHesap; viopHesap(); } }
+  function canliSayi(id,val,d,on){ var e=$(id); if(!e) return;
+    if(val==null){ e.innerHTML=on?"":"—"; e._v=null; return; }
+    var eski=e._v; e._v=val;
+    function yaz(x){ e.innerHTML='<span class="'+pc(val)+'">'+on+sign(x,d)+'</span>'; }
+    if(eski==null||Math.abs(eski-val)<Math.pow(10,-d)/2){ yaz(val); return; }
+    cancelAnimationFrame(e._raf); var t0=performance.now();
+    e.classList.remove("yuk","dus"); void e.offsetWidth; e.classList.add(val>eski?"yuk":"dus");
+    (function adim(t){ var k=Math.min(1,(t-t0)/900), q=1-Math.pow(1-k,3); yaz(eski+(val-eski)*q); if(k<1) e._raf=requestAnimationFrame(adim); })(t0); }
+  function renderPerf(pf){ PF=pf||{}; if($("vhT")&&$("fMask").classList.contains("show")) viopHesap();
+    function c(v){ return v>0?"g":v<0?"r":""; }
+    [["wph","hafta"],["wpa","ay"],["wp3","uc_ay"],["wpt","toplam"]].forEach(function(x){ var v=pf[x[1]];
+      canliSayi(x[0], v?v.p:null, 0, ""); canliSayi(x[0]+"y", v?v.y:null, 2, "%"); });
+    $("wpsub").textContent=pf.adet?("bugün "+sign(pf.gun.p,0)+" · isabet %"+pf.isabet+" · kâr faktörü "+(pf.kar_faktoru!=null?fmt(pf.kar_faktoru,2):"—")+"\n"+pf.adet+" işlem · "+pf.bas+"’ten beri"):"TAM yeniden başlatılınca dolacak";
+  }
+  function renderDonus(p){
+    if(p==null){ DDIL.forEach(function(x,i){ $("ds"+i).style.opacity=.3; }); $("dign").style.transform="rotate(-90deg)";
+      $("dT").textContent="—"; $("dT").style.color="var(--dim)"; $("dK").textContent="pozisyon yok"; $("dK").style.color="var(--dim)"; return; }
+    var z=0; DDIL.forEach(function(x,i){ if(p>=x[0]) z=i; });
+    DDIL.forEach(function(x,i){ var e=$("ds"+i); e.style.opacity=i===z?1:.38; e.style.filter=i===z?"drop-shadow(0 0 5px "+x[2]+")":"none"; });
+    var renk=DDIL[z][2]; $("dign").style.transform="rotate("+(-90+180*Math.max(0.6,Math.min(29.4,p))/30)+"deg)";
+    $("digl").setAttribute("stroke",renk); $("digc").setAttribute("stroke",renk);
+    $("dT").textContent="%"+p; $("dT").style.color=renk;
+    var kat=p/5.5; $("dK").textContent=DDIL[z][3]+" · normalin "+(kat>=0.95&&kat<1.15?"seviyesinde":fmt(kat,1)+" katı"); $("dK").style.color=renk;
+  }
+
+  // ===== FORMASYON RADARI (Firebase /formasyon, saatte bir güncellenir) =====
+  var FR={liste:[]};
+  function fTl(n){ return fmt(n, n<10?3:2); }
+  function fYz(v){ return (v>0?"+":v<0?"−":"")+"%"+fmt(Math.abs(v),1); }
+  function fDurum(k){
+    if(k.durum==="hedef") return '<span class="fb hedef">✓ HEDEF</span>';
+    if(k.durum==="stop") return '<span class="fb stop">✗ STOP</span>';
+    if(k.durum==="süre doldu") return '<span class="fb sure">SÜRE DOLDU</span>';
+    return k._yeni?'<span class="fb yeni">● YENİ</span>':'<span class="fb aktif">AKTİF</span>'; }
+  function fEsc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function fCiz(){
+    var L=FR.liste||[];
+    $("fSub").textContent=FR.guncelleme?("son tarama "+FR.guncelleme.split(" ")[1]+" · "+(FR.taranan||0)+" hisse"):"—";
+    if(!L.length){ $("fList").innerHTML='<div class="fbos">Bugün yeni onay alan formasyon yok.</div>'; return; }
+    var g=(FR.guncelleme||"").split(" "), gk=(g[0]||"").split("."), an=(gk[0]||"")+"."+(gk[1]||"")+" "+(g[1]||"");
+    var satirlar=L.slice(0,15).map(function(k,i){ k._yeni=(k.durum==="aktif" && k.bulundu===an);
+      return '<div class="fr '+(k.yon>0?"up":"dn")+(k._yeni?" yeni":"")+'" data-i="'+i+'">'
+       +'<div class="fr1"><b>'+fEsc(k.sembol)+'</b><span class="fn" style="color:'+(k.yon>0?"var(--green)":"var(--red)")+'">'+fEsc(k.formasyon)+' '+(k.yon>0?"▲":"▼")+'</span>'+fDurum(k)+'</div>'
+       +'<div class="fr2"><div><span>GİRİŞ</span>'+fTl(k.giris)+'</div><div style="color:var(--green)"><span>HEDEF</span>'+fTl(k.hedef)+'</div><div style="color:var(--red)"><span>STOP</span>'+fTl(k.stop)+'</div></div>'
+       +(function(){ var su=fSuan(k); return su?'<div class="fr3" style="color:#e9fff5;font-size:11px">📍 şu an <b>'+fTl(su.p)+'</b> <span style="color:'+(su.g*k.yon>=0?"var(--green)":"var(--red)")+'">'+fYz(su.g)+'</span> · hedefe '+fYz(su.h)+'</div>':''; })()
+       +'<div class="fr3">onay '+fEsc(k.onay)+' · hedef '+fYz(k.hedef_yuzde)+(k.teyit?' · '+(k.teyit>1?'✓✓ teyit 2/2':'✓ teyit 1/2'):' · isabet %'+fmt(k.isabet,0))+'</div></div>'; });
+    $("fList").innerHTML=satirlar.slice(0,6).join("")+(satirlar.length>6?'<details class="b30d"><summary><span class="ac">DİĞER '+(satirlar.length-6)+' FORMASYONU GÖSTER</span><span class="ka">GİZLE</span></summary>'+satirlar.slice(6).join("")+'</details>':'');
+    Array.prototype.forEach.call(document.querySelectorAll("#fList .fr"),function(el){ el.onclick=function(){ fDetay(FR.liste[+el.getAttribute("data-i")]); }; });
+  }
+  function fGrafik(k){
+    var g=k.grafik, n=g.c.length, W=440, H=300, pl=6, pr=74, pt=14, pb=24;
+    var su=fSuan(k), ek=[k.stop,k.hedef].concat(su?[su.p]:[]);
+    var lo=Math.min.apply(null,g.l.concat(ek)), hi=Math.max.apply(null,g.h.concat(ek)), pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+    var bw=(W-pl-pr)/n, X=function(i){ return pl+bw*(i+0.5); }, Y=function(p){ return pt+(hi-p)/(hi-lo)*(H-pt-pb); };
+    var s='<svg class="fgraf" viewBox="0 0 '+W+' '+H+'">', kx=X(g.kir);
+    s+='<rect x="'+(kx-bw/2)+'" y="'+pt+'" width="'+(X(n-1)-kx+bw)+'" height="'+(H-pt-pb)+'" fill="rgba(56,224,224,.06)"/>';
+    for(var i=0;i<n;i++){ var up=g.c[i]>=g.o[i], col=up?"#16e06a":"#ff4d57", x=X(i), y1=Y(Math.max(g.o[i],g.c[i])), y2=Y(Math.min(g.o[i],g.c[i]));
+      s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(g.h[i])+'" y2="'+Y(g.l[i])+'" stroke="'+col+'" stroke-width="1"/><rect x="'+(x-bw*0.36)+'" y="'+y1+'" width="'+Math.max(1,bw*0.72)+'" height="'+Math.max(1,y2-y1)+'" fill="'+col+'"/>'; }
+    var ca={}; (g.cizgi||[]).forEach(function(c){ ca[c.ad]=1; s+='<line x1="'+X(c.i0)+'" x2="'+X(c.i1)+'" y1="'+Y(c.p0)+'" y2="'+Y(c.p1)+'" stroke="#ffd23d" stroke-width="1.8" stroke-dasharray="6 4"/><text x="'+X(c.i0)+'" y="'+(Y(c.p0)-5)+'" fill="#ffd23d" font-size="10" font-weight="700">'+fEsc(c.ad)+'</text>'; });
+    (g.nokta||[]).forEach(function(p){ if(ca[p.ad]) return; var x=X(p.i), y=Y(p.p); s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#38e0e0"/><text x="'+x+'" y="'+(y+(p.ust?-9:16))+'" text-anchor="middle" fill="#9ff6f6" font-size="10" font-weight="800">'+fEsc(p.ad)+'</text>'; });
+    function sv(p,r,yz){ var y=Y(p); s+='<line x1="'+kx+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="'+r+'" stroke-width="1.8"/><rect x="'+(W-pr+3)+'" y="'+(y-9)+'" width="'+(pr-5)+'" height="18" rx="5" fill="'+r+'"/><text x="'+(W-pr/2+1)+'" y="'+(y+4)+'" text-anchor="middle" fill="#060a07" font-size="9.5" font-weight="800">'+yz+' '+fTl(p)+'</text>'; }
+    sv(k.hedef,"#16e06a","HEDEF"); sv(k.giris,"#9fb8ad","GİRİŞ"); sv(k.stop,"#ff4d57","STOP");
+    if(su){ var sy=Y(su.p), sx=X(n-1)+bw*0.6;
+      s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+sy+'" y2="'+sy+'" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 3" opacity=".9"/>'
+       +'<circle cx="'+sx+'" cy="'+sy+'" r="4" fill="#ffffff"><animate attributeName="r" values="3;7;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+       +'<rect x="'+(W-pr-92)+'" y="'+(sy-20)+'" width="86" height="16" rx="5" fill="#ffffff"/>'
+       +'<text x="'+(W-pr-49)+'" y="'+(sy-8.5)+'" text-anchor="middle" fill="#060a07" font-size="9.5" font-weight="900">ŞU AN '+fTl(su.p)+'</text>'; }
+    (k.direncler||[]).forEach(function(p,j){ if(p>lo&&p<hi) s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#ff8c78" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><text x="'+(pl+2)+'" y="'+(Y(p)-3)+'" fill="#ff8c78" font-size="9">R'+(j+1)+'</text>'; });
+    (k.destekler||[]).forEach(function(p,j){ if(p>lo&&p<hi) s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#78dcaa" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/><text x="'+(pl+2)+'" y="'+(Y(p)-3)+'" fill="#78dcaa" font-size="9">S'+(j+1)+'</text>'; });
+    s+='<line x1="'+kx+'" x2="'+kx+'" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#38e0e0" stroke-width="1" stroke-dasharray="2 3"/><text x="'+kx+'" y="'+(H-8)+'" text-anchor="middle" fill="#38e0e0" font-size="10" font-weight="700">ONAY '+fEsc(k.onay.split(" ")[1])+'</text>';
+    return s+'</svg>';
+  }
+  function fDetay(k){ if(!k) return;
+    $("fIc").innerHTML='<div class="fbas" style="color:'+(k.yon>0?"var(--green)":"var(--red)")+'">'+fEsc(k.sembol)+' · '+fEsc(k.formasyon)+' '+(k.yon>0?"▲":"▼")+'</div>'
+     +'<div class="ftab"><div><span>GİRİŞ</span>'+fTl(k.giris)+'</div><div style="color:var(--green)"><span>HEDEF '+fYz(k.hedef_yuzde)+'</span>'+fTl(k.hedef)+'</div><div style="color:var(--red)"><span>STOP '+fYz(k.stop_yuzde)+'</span>'+fTl(k.stop)+'</div></div>'
+     +(function(){ var su=fSuan(k); return su?'<div class="fsu">📍 ŞU AN <b>'+fTl(su.p)+'</b> <span style="color:'+(su.g*k.yon>=0?"var(--green)":"var(--red)")+'">'+fYz(su.g)+'</span><div style="font-size:11.5px;color:var(--dim);margin-top:2px">hedefe <b style="color:var(--green)">'+fYz(su.h)+'</b> · stopa <b style="color:var(--red)">'+fYz(su.s)+'</b>'+(su.t?' · '+fEsc(su.t):'')+'</div></div>':''; })()
+     +fGrafik(k)
+     +'<div class="fnot"><b style="color:#ff8c78">DİRENÇ</b> '+((k.direncler||[]).map(fTl).join(" · ")||"—")+' &nbsp;|&nbsp; <b style="color:#78dcaa">DESTEK</b> '+((k.destekler||[]).map(fTl).join(" · ")||"—")
+     +'<br>Onay '+fEsc(k.onay)+' · '+fDurum(k)+' · geçmiş isabet %'+fmt(k.isabet,0)+'<br>Saatlik kapanış STOP seviyesini geçerse formasyon bozulur. Yatırım tavsiyesi değildir.</div>';
+    $("fMask").classList.add("show"); }
+  $("perfK").onclick=perfAc;
+  $("fKapa").onclick=function(){ $("fMask").classList.remove("show"); };
+  $("fMask").onclick=function(e){ if(e.target===$("fMask")) $("fMask").classList.remove("show"); };
+  function fTick(){ if(!url) return; fetch(url.replace(/\.json.*$/,"/formasyon.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+    .then(function(d){ if(d&&d.liste){ FR=d; fCiz(); } }).catch(function(){}); }
+  setTimeout(fTick,1500); setInterval(fTick,60000);
+  var FF={};
+  function ffTick(){ if(!url) return; fetch(url.replace(/\.json.*$/,"/formasyon_fiyat.json"),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; })
+    .then(function(d){ if(d&&d.f){ FF=d; if(FR.liste&&FR.liste.length) fCiz(); } }).catch(function(){}); }
+  setTimeout(ffTick,2500); setInterval(ffTick,60000);
+  function fSuan(k){ var p=FF&&FF.f&&FF.f[k.sembol]; if(!p) return null;
+    return {p:p, g:(p/k.giris-1)*100, h:(k.hedef/p-1)*100, s:(k.stop/p-1)*100, t:FF.zaman||""}; }
+
+  // ===== BINANCE DEMO BOT (ayni Firebase, /DemoBot) =====
+  function bnbUrl(){ return url ? url.replace(/\.json.*$/,"/kripto.json") : ""; }
+  function bnbKart(id, d){
+    var el=$("bnb"+id); if(!el) return;
+    var dotId="bnb"+id+"dot";
+    if(!d){ el.className="bcard bos"; el.innerHTML='<div class="coin"><span class="dot off" id="'+dotId+'"></span>'+id+'</div><div class="byon">—</div><div class="bq">veri yok</div>'; return; }
+    var yas=(Date.now()-(d.ts||0))/1000, canli=yas<180 && d.durum==="CALISIYOR";
+    var net=Number(d.net)||0, yon=net>0?"LONG":net<0?"SHORT":"BOŞ";
+    el.className="bcard "+(net>0?"long":net<0?"short":"bos");
+    var kz=Number(d.kz)||0, kzc=net===0?"n":(kz>=0?"g":"r");
+    var kol="";
+    (d.kollar||[]).forEach(function(k){
+      kol+= k.yon==="BOS" ? (k.ad+": boş<br>")
+        : (k.ad+" · "+k.miktar+" @ "+fmt(k.ort,k.ort>=1000?0:2)+(k.eklendi?" ➕":"")+"<br>stop "+fmt(k.stop,k.stop>=1000?0:2)+"<br>");
+    });
+    var durum=d.durum==="DURAKLI"?' <span style="color:var(--yellow)">DURAKLI</span>':'';
+    var eski=yas>=180?'<div class="bq" style="color:var(--red)">'+Math.round(yas/60)+' dk veri yok</div>':'';
+    el.innerHTML='<div class="coin"><span class="dot '+(canli?"on":"off")+'"></span>'+id+durum+'</div>'
+      +'<div class="byon">'+yon+'</div>'
+      +'<div class="bq">'+(net===0?"pozisyon yok":(Math.abs(net)+" "+id))+'</div>'
+      +'<div class="bkz '+kzc+'">'+(net===0?"—":(sign(kz,2)+" $"))+'</div>'
+      +'<div class="bfy">fiyat '+fmt(d.fiyat,d.fiyat>=1000?1:2)+'</div>'
+      +sparkSvg(d.seri)
+      +(kol?'<div class="bkol">'+kol+'</div>':'')
+      +eski
+      +'<div class="bson">'+(d.son_islem?("son işlem<br>"+d.son_islem_zaman+" · "+d.son_islem.split("  ")[0]):"")+'</div>';
+  }
+  function wvRender(w){
+    var g=$("wvGrid"); if(!g) return;
+    if(!w||!w.coinler){ g.innerHTML='<div class="ak" style="grid-column:1/-1"><div class="v">Altcoin S5 botu verisi yok</div></div>'; return; }
+    var h="", acik=0, top=0, canli=(Date.now()-(w.ts||0))/1000<180;
+    w.coinler.forEach(function(x){
+      var y=Number(x.yon)||0, kz=Number(x.kz)||0; if(y){ acik++; top+=kz; }
+      var od=x.giris>=1000?0:x.giris>=10?2:x.giris>=1?3:4;
+      h+='<div class="ak '+(y>0?"long":y<0?"short":"")+(x.kilit?" fren":"")+'"><div class="n">'+x.c+'</div>'
+        +'<div class="v">'+(y>0?"▲ LONG":y<0?"▼ SHORT":"—")+'</div>'
+        +'<div class="z '+(y?(kz>=0?"g":"r"):"")+'">'+(y?(sign(kz,2)+" $"):"bekliyor")+'</div>'
+        +'<div class="gf">'+(y?("giriş "+fmt(x.giris,od)):(x.kilit?"KİLİT":"&nbsp;"))+'</div></div>';
+    });
+    g.innerHTML=h;
+    $("wvAcik").textContent=acik+" / "+w.coinler.length;
+    var kb=$("wvKz"); kb.textContent=sign(top,2)+" $"; kb.className=top>0?"g":top<0?"r":"";
+    $("wvKasa").textContent=w.kasa?(fmt(w.kasa,0)+" $"):"—";
+    var dt=$("wvDot"); if(dt) dt.className="dot "+(canli?"on":"off");
+    $("wvSon").textContent=canli?(w.son_islem?("son işlem · "+w.son_islem_zaman+" · "+w.son_islem.split(" @")[0]):"henüz işlem yok · yeni S5 sinyali bekleniyor"):"⚠ Altcoin S5 botundan 3 dakikadır veri yok";
+  }
+  function bnbTick(){
+    var u=bnbUrl(); if(!u) return;
+    fetch(u,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      d=d||{}; bnbKart("BTC", d.BTC); bnbKart("ETH", d.ETH); wvRender(d.ALTS5);
+      var k=(d.BTC&&d.BTC.kasa)||(d.ETH&&d.ETH.kasa);
+      $("bnbKasa").textContent=k?(fmt(k,2)+" $"):"—";
+      var m=(d.BTC&&d.BTC.mod)||(d.ETH&&d.ETH.mod);
+      $("bnbMod").textContent=m==="GERCEK"?"GERÇEK":(m||"—");
+    }).catch(function(){});
+  }
+  bnbTick(); setInterval(bnbTick,5000);
+  if(!url){ $("mask").classList.add("show"); setConn(false,"ADRES YOK — ⚙ AYAR"); dim(true); }
+  start();
+})();
+</script>
+</body>
+</html>
